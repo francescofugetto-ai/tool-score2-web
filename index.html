@@ -253,10 +253,11 @@ html.js.motore-ko #nomotore{display:block}
 <header class="hero">
   <div class="kicker">Strumento · Dislipidemie · FU 2025 della ESC/EAS 2019, con SCORE2 e SCORE2-OP (2021)</div>
   <h1 class="headline">SCORE2 e SCORE2-OP — rischio a 10 anni, categoria e decisione di trattare</h1>
-  <p class="lede"><strong>Come si usa.</strong> È per la persona <strong>apparentemente sana fra 40 e 89 anni</strong>, in prevenzione primaria e senza ipolipemizzanti. Il passo 1 chiede età, sesso e regione (l'Italia è nella <strong>moderata</strong>, già scelta); il passo 2 le condizioni che bastano da sole: se ce n'è una lo SCORE2 <strong>non si calcola</strong> e la categoria la dà la Tab. 3 del FU. Il passo 3 raccoglie i fattori del modello. Poi il numero, la categoria, la decisione con l'LDL-C non trattato e l'obiettivo. <strong>Nessuna dose</strong>: le dà il Tool Ipolipemizzanti.</p>
+  <p class="lede"><strong>Come si usa.</strong> È per la persona <strong>apparentemente sana fra 40 e 89 anni</strong>, in prevenzione primaria e senza ipolipemizzanti. Il passo 1 chiede età, sesso e regione (l'Italia è nella <strong>moderata</strong>, già scelta); il passo 2 le condizioni che bastano da sole: se ce n'è una lo SCORE2 <strong>non si calcola</strong> e la categoria la dà la Tab. 3 del FU; nel diabete di tipo 2 conta anche la ESC 2023 sul diabete, e vale la più alta. Il passo 3 raccoglie i fattori del modello. Poi il numero, la categoria, la decisione con l'LDL-C non trattato e l'obiettivo. <strong>Nessuna dose</strong>: le dà il Tool Ipolipemizzanti.</p>
   <div class="meta-row">
     <span class="meta-chip"><strong>Fonte</strong> 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias</span>
     <span class="meta-chip"><strong>Decisione</strong> FU: Tab. 3, p. 4364 · Tab. 4, p. 4365 · Fig. 1, p. 4366 · Rec. Table 1, p. 4367</span>
+    <span class="meta-chip"><strong>Diabete di tipo 2</strong> ESC 2023 sul diabete: Tab. 7, p. 4060 · LDL-C, pp. 4075–4077</span>
     <span class="meta-chip"><strong>Formula</strong> SCORE2 e SCORE2-OP, Eur Heart J 2021, materiale supplementare (tabelle dei metodi)</span>
     <span class="meta-chip"><strong>Carte e regioni</strong> ESC 2021 prevenzione: Fig. 3, pp. 3246–3247 · p. 3250 · Tab. 5, p. 3251</span>
   </div>
@@ -289,7 +290,7 @@ html.js.motore-ko #nomotore{display:block}
   <div class="paesi" id="paesi"></div>
 </div>
 
-<div class="stage"><span class="stage-n">2</span><span class="stage-t">Le condizioni che bastano da sole</span><span class="stage-w">FU Tab. 3, p. 4364 · Rec. Table 1, p. 4367 · ESC 2021, p. 3250</span></div>
+<div class="stage"><span class="stage-n">2</span><span class="stage-t">Le condizioni che bastano da sole</span><span class="stage-w">FU Tab. 3, p. 4364 · Rec. Table 1, p. 4367 · ESC 2021, p. 3250 · ESC 2023 diabete, p. 4060</span></div>
 <div class="card">
   <label class="chk"><input type="checkbox" id="asc"><span class="tx">ASCVD clinica<small>SCA pregressa (infarto o angina instabile), sindrome coronarica cronica, rivascolarizzazione coronarica o di altre arterie, ictus o TIA, arteriopatia periferica</small></span></label>
   <div class="sub hide" id="subAsc">
@@ -305,15 +306,25 @@ html.js.motore-ko #nomotore{display:block}
       <label><input type="radio" name="dmc" value="altro"><span>nessuna di queste</span></label>
     </span>
     <div class="paesi">Danno d'organo: microalbuminuria, retinopatia o neuropatia (nota c della Tab. 3).</div>
+    <div class="riga"><span class="fl">Tipo di diabete<small>nel tipo 2 conta anche la ESC 2023 sul diabete</small></span>
+      <span class="seg">
+        <label><input type="radio" name="dmt" value="1"><span>tipo 1</span></label>
+        <label><input type="radio" name="dmt" value="2"><span>tipo 2</span></label>
+      </span></div>
+    <div class="hide" id="rigaS2d">
+      <div class="riga"><span class="fl">SCORE2-Diabetes, %<small>facoltativo: vuoto non vuol dire basso. Lo calcola il Tool Rischio diabete, fra 40 e 69 anni</small></span><input type="text" autocomplete="off" id="s2d" min="0" max="100" step="any" inputmode="decimal" placeholder="%"><span class="vv" id="vS2d">—</span></div>
+      <div class="paesi">Se l'eGFR è sotto 60 segna anche la malattia renale, qui sotto: nel tipo 2, sotto 45 il rischio è molto alto per la ESC 2023.</div>
+    </div>
   </div>
-  <label class="chk"><input type="checkbox" id="ckd"><span class="tx">Malattia renale cronica</span></label>
+  <label class="chk"><input type="checkbox" id="ckd"><span class="tx">Malattia renale cronica<small>segna qui anche il trapianto di rene: per la ESC 2026 sul rene (p. 27) è rischio alto, e il Tool Rischio diabete lo mette almeno lì, qualunque sia l'eGFR; questo strumento legge solo l'eGFR, e con eGFR ≥60 non lo alza da solo</small></span></label>
   <div class="sub hide" id="subCkd">
     <span class="seg">
       <label><input type="radio" name="ckdc" value="g30"><span>eGFR &lt;30</span></label>
-      <label><input type="radio" name="ckdc" value="g60"><span>eGFR 30–59</span></label>
+      <label><input type="radio" name="ckdc" value="g45"><span>eGFR 30–44</span></label>
+      <label><input type="radio" name="ckdc" value="g60"><span>eGFR 45–59</span></label>
       <label><input type="radio" name="ckdc" value="g90"><span>eGFR ≥60, malattia per altri criteri</span></label>
     </span>
-    <div class="paesi">eGFR in mL/min/1,73 m².</div>
+    <div class="paesi">eGFR in mL/min/1,73 m². Per la Tab. 3 30–44 e 45–59 sono la stessa riga; nel diabete di tipo 2 no.</div>
   </div>
   <label class="chk"><input type="checkbox" id="fh"><span class="tx">Ipercolesterolemia familiare (FH)<small>DLCN certa o probabile, o variante patogena; la possibile porta al test genetico (diagnosi: Tool DLCN)</small></span></label>
   <div class="sub hide" id="subFh">
@@ -352,7 +363,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="stage"><span class="stage-n">4</span><span class="stage-t">Il rischio a 10 anni</span><span class="stage-w">FU Rec. Table 1, p. 4367 · supplementari</span></div>
 <div class="card" id="outCalc"></div>
 
-<div class="stage"><span class="stage-n">5</span><span class="stage-t">La categoria, e che cosa la sposta</span><span class="stage-w">FU Tab. 3, p. 4364 · Box 1, p. 4365 · p. 4366</span></div>
+<div class="stage"><span class="stage-n">5</span><span class="stage-t">La categoria, e che cosa la sposta</span><span class="stage-w">FU Tab. 3, p. 4364 · Box 1, p. 4365 · p. 4366 · ESC 2023 diabete, p. 4060</span></div>
 <div class="card" id="outCat"></div>
 <div class="card">
   <h3>Modificatori di rischio <span class="cor c2a">IIa</span> <span class="cor c2a" style="opacity:.85">B</span> <span class="pg">FU Box 1, p. 4365; Rec. Table 1, p. 4367</span></h3>
@@ -390,7 +401,7 @@ html.js.motore-ko #nomotore{display:block}
   <div id="outMod"></div>
 </div>
 
-<div class="stage"><span class="stage-n">6</span><span class="stage-t">La decisione e l'obiettivo</span><span class="stage-w">FU Tab. 4, p. 4365 · Rec. Table 1, p. 4367 · Fig. 1, p. 4366 · 2019, pp. 132 e 153</span></div>
+<div class="stage"><span class="stage-n">6</span><span class="stage-t">La decisione e l'obiettivo</span><span class="stage-w">FU Tab. 4, p. 4365 · Rec. Table 1, p. 4367 · Fig. 1, p. 4366 · 2019, pp. 132, 153 e 155 · ESC 2023 diabete, pp. 4075–4077</span></div>
 <div class="card" id="outDec"></div>
 <div class="card"><h3>Dopo</h3><div id="outPoi"></div></div>
 
@@ -399,7 +410,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><h3>Limiti per questa persona</h3><ul class="lista" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonti.</strong> Mach F, Koskinas KC, Roeters van Lennep JE, et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2025;46:4359–4378 (FU) — Tab. 3, p. 4364; Tab. 4 e Box 1, p. 4365; Fig. 1, p. 4366; Rec. Table 1, p. 4367. Mach F, Baigent C, Catapano AL, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2020;41:111–188 (2019) — Tab. 5, p. 126; p. 127; p. 130; p. 132; Box 6, p. 152; p. 153. SCORE2 working group and ESC Cardiovascular risk collaboration. SCORE2 risk prediction algorithms. <em>Eur Heart J</em> 2021;42:2439–2454, con il materiale supplementare (Supplementary methods Tables 1–4). SCORE2-OP working group and ESC Cardiovascular risk collaboration. SCORE2-OP risk prediction algorithms. <em>Eur Heart J</em> 2021;42:2455–2467, con il materiale supplementare (Supplementary Methods Tables 1–3). Visseren FLJ, Mach F, Smulders YM, et al. 2021 ESC Guidelines on cardiovascular disease prevention in clinical practice. <em>Eur Heart J</em> 2021;42:3227–3337 — Fig. 3, pp. 3246–3247; p. 3250; Tab. 5, p. 3251: solo carte, regioni e soglie per età. Blumenthal RS, Morris PB, et al. 2026 ACC/&#8203;AHA/&#8203;AACVPR/&#8203;ABC/&#8203;ACPM/&#8203;ADA/&#8203;AGS/&#8203;APhA/&#8203;ASPC/&#8203;NLA/&#8203;PCNA Guideline on the Management of Dyslipidemia. <em>J Am Coll Cardiol</em> 2026;87(19):2624–2757 (ACC/AHA 2026) — pp. 2657, 2662–2665, 2690–2691, 2697: solo a confronto, con la sua scala, dove decide diversamente; prevale il FU.<br>
+  <strong>Fonti.</strong> Mach F, Koskinas KC, Roeters van Lennep JE, et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2025;46:4359–4378 (FU) — Tab. 3, p. 4364; Tab. 4 e Box 1, p. 4365; Fig. 1, p. 4366; Rec. Table 1, p. 4367. Mach F, Baigent C, Catapano AL, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2020;41:111–188 (2019) — p. 121; Tab. 5, p. 126; p. 127; p. 130; p. 132; Box 6, p. 152; p. 153; p. 155; p. 168. SCORE2 working group and ESC Cardiovascular risk collaboration. SCORE2 risk prediction algorithms. <em>Eur Heart J</em> 2021;42:2439–2454, con il materiale supplementare (Supplementary methods Tables 1–4). SCORE2-OP working group and ESC Cardiovascular risk collaboration. SCORE2-OP risk prediction algorithms. <em>Eur Heart J</em> 2021;42:2455–2467, con il materiale supplementare (Supplementary Methods Tables 1–3). Visseren FLJ, Mach F, Smulders YM, et al. 2021 ESC Guidelines on cardiovascular disease prevention in clinical practice. <em>Eur Heart J</em> 2021;42:3227–3337 — Fig. 3, pp. 3246–3247; p. 3250; Tab. 5, p. 3251: solo carte, regioni e soglie per età; p. 3299: quali sono i fattori di rischio maggiori. Marx N, Federici M, Schütt K, et al. 2023 ESC Guidelines for the management of cardiovascular disease in patients with diabetes. <em>Eur Heart J</em> 2023;44:4043–4140 (ESC 2023 diabete) — Tab. 7, p. 4060; p. 4061; pp. 4075–4077; p. 4108; supplementare, p. 6: categorie e obiettivi solo nel diabete di tipo 2. 2026 ESC Guidelines sulla malattia cardiovascolare nella malattia renale cronica (ESC 2026 sul rene) — p. 27: il trapianto. Blumenthal RS, Morris PB, et al. 2026 ACC/&#8203;AHA/&#8203;AACVPR/&#8203;ABC/&#8203;ACPM/&#8203;ADA/&#8203;AGS/&#8203;APhA/&#8203;ASPC/&#8203;NLA/&#8203;PCNA Guideline on the Management of Dyslipidemia. <em>J Am Coll Cardiol</em> 2026;87(19):2624–2757 (ACC/AHA 2026) — pp. 2657, 2662–2665, 2690–2691, 2697: solo a confronto, con la sua scala, dove decide diversamente; prevale il FU.<br>
   Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico</strong>. Non salva niente e non invia niente: si azzera ricaricando la pagina.
 </div>
 </div>
@@ -454,7 +465,17 @@ html.js.motore-ko #nomotore{display:block}
      2019 — Tab. 5, p. 126; p. 127 (stima del rischio e imaging); p. 130
        (LDL-C = non-HDL-C - VLDL-C); p. 132 (obiettivi con classi, obiettivi
        secondari del non-HDL-C, nota d sul basale); Box 6, p. 152
-       (gravidanza); p. 153 (anziani). */
+       (gravidanza); p. 153 (anziani).
+     ESC 2023 diabete — solo il tipo 2: Tab. 7, p. 4060 (fasce dello
+       SCORE2-Diabetes: <5, 5-<10, 10-<20, >=20%; danno d'organo severo:
+       eGFR <45 qualunque sia l'albuminuria); p. 4060 (40-69 anni); p. 4061,
+       nota d (sotto i 40 anni caso per caso); p. 4075 (nessun obiettivo a
+       rischio basso); pp. 4076-4077 (obiettivi: moderato e alto I A, molto
+       alto I B); supplementare, p. 6 (chi resta fuori dal punteggio).
+       Se la ESC 2023 e la Tab. 3 del FU non concordano, per l'LDL-C vale la
+       categoria piu' alta (scelta del medico, 24/12/2026). SCORE2-Diabetes
+       da 2 a <5%: riga «moderato» del FU, <100 mg/dL (scelta del medico,
+       25/12/2026). */
   var S2 = {                       // SCORE2 Suppl. methods Table 2
     M: { eta:0.3742, fumo:0.6012, pas:0.2777, dm:0.6457, ct:0.1458, hdl:-0.2698,
          fumoEta:-0.0755, pasEta:-0.0255, ctEta:-0.0281, hdlEta:0.0426, dmEta:-0.0983, s0:0.9605 },
@@ -483,6 +504,7 @@ html.js.motore-ko #nomotore{display:block}
   var CARTA = { pas:[100, 180], nh:[3.0, 7.0] };   // classi delle carte: 100-179 mmHg, 3,0-6,9 mmol/L (ESC 2021, Fig. 3)
   var MGDL = 38.67;                                // FU p. 4364
   var CATS = [2, 10, 20];                          // FU Tab. 3, p. 4364: <2, 2-<10, 10-<20, >=20
+  var S2DM = { soglie:[5, 10, 20], min:40, max:70, minimo:0.5 };   // ESC 2023 diabete, Tab. 7, p. 4060: <5, 5-<10, 10-<20, >=20%; 40-69 anni. Sotto 0,5 e' una frazione scritta per errore (0,22 per 22%): con i valori migliori a 40 anni la formula da' circa 0,8%
   var E21 = [[50, 2.5, 7.5], [70, 5, 10], [999, 7.5, 15]];   // ESC 2021 Tab. 5, p. 3251: <50, 50-69, >=70 anni
   var SING = { ct:{ mg:310, mmol:8 }, ldl:{ mg:190, mmol:4.9 }, pas:180, pad:110 };   // FU Tab. 3, p. 4364; Tab. 4 nota a
   var COL = { mg:[55, 70, 100, 116, 190], mmol:[1.4, 1.8, 2.6, 3.0, 4.9] };          // colonne della Tab. 4, p. 4365
@@ -622,9 +644,22 @@ html.js.motore-ko #nomotore{display:block}
   function singoloSenzaScore(s, c) {
     return !!(c && singoli(s).length && (c.stato === "manca" || c.stato === "fuori" || c.stato === "eta"));
   }
-  // la categoria: FU Tab. 3, p. 4364 — basta una condizione, vale la piu' alta
+  // lo SCORE2-Diabetes scritto a mano, solo nel tipo 2: null se non e' un tipo 2. Un valore che non si puo' usare vale come mancante
+  function s2dLetto(s) {
+    if (!s.dm || s.dmt !== "2") return null;
+    if (!ok(s.s2d)) return { stato:"vuoto" };
+    if (s.s2d < S2DM.minimo || s.s2d > 100) return { stato:"fuori" };
+    if (ok(s.eta) && inDom(s.eta, "eta") && (s.eta < S2DM.min || s.eta >= S2DM.max)) return { stato:"eta" };   // p. 4060
+    if (s.fh || s.gen || s.asc || s.img || (s.ckd && (s.ckdc === "g30" || s.ckdc === "g45"))) return { stato:"cond" };   // ASCVD, danno d'organo severo, disturbi genetici: suppl. p. 6
+    var g = S2DM.soglie, c = s.s2d >= g[2] ? 3 : (s.s2d >= g[1] ? 2 : (s.s2d >= g[0] ? 1 : 0));
+    // senza l'eta' non si sa se il punteggio vale (40-69 anni): con un fattore singolo molto alto non basta a togliere il «finche' non si sa»; da 20% in su resta molto alto
+    if (c < 3 && !(ok(s.eta) && inDom(s.eta, "eta")) && singoli(s).length) return { stato:"anni" };
+    // da 2 a <5%: basso per la ESC 2023, che non ha un obiettivo; per l'LDL-C la riga «moderato» del FU
+    return { stato:"ok", r:s.s2d, c23:c, cat:c === 0 && s.s2d >= CATS[0] ? 1 : c, basso23:c === 0 && s.s2d >= CATS[0] };
+  }
+  // la categoria: FU Tab. 3, p. 4364 — basta una condizione, vale la piu' alta; nel tipo 2 anche ESC 2023 diabete, Tab. 7, p. 4060
   function categoria(s, c) {
-    var pres = [], ign = [], fuoriTab = [], o, i, max = -1, def = false, scoreCat = null;
+    var pres = [], ign = [], fuoriTab = [], o, i, max = -1, def = false, scoreCat = null, q = s2dLetto(s), c23 = null, c25 = null, mancaDm = "";
     function p(cat, t, d, x) { var e = { cat:cat, t:t, def:!!d }; if (x) e.x = x; pres.push(e); if (d) def = true; }
     if (s.asc) p(3, "ASCVD clinica", true);
     if (s.img) p(3, "ASCVD all'imaging", true);
@@ -638,17 +673,35 @@ html.js.motore-ko #nomotore{display:block}
     }
     if (s.ckd) {
       if (s.ckdc === "g30") p(3, "malattia renale cronica con eGFR &lt;30", true);
-      else if (s.ckdc === "g60") p(2, "malattia renale cronica con eGFR 30–59", true);
+      else if (s.ckdc === "g45") p(2, "malattia renale cronica con eGFR 30–44 (riga 30–59 della Tab. 3)", true);
+      else if (s.ckdc === "g60") p(2, "malattia renale cronica con eGFR 45–59 (riga 30–59 della Tab. 3)", true);
       else if (s.ckdc === "g90") fuoriTab.push("una malattia renale cronica con eGFR ≥60");
       else ign.push({ t:"l'eGFR della malattia renale (passo 2)", fino:3, col:true });
     }
     if (s.fh) {
+      // il diabete e' un fattore di rischio maggiore (ESC 2021, p. 3299): con la FH e' molto alto, qualunque sia la risposta (Tab. 3, p. 4364; 2019, p. 168)
       if (s.fhc === "con") p(3, "FH con ASCVD o con un altro fattore maggiore", true);
+      else if (s.dm) p(3, "FH con un altro fattore maggiore, qui il diabete", true);
       else if (s.fhc === "senza") p(2, "FH senza altri fattori maggiori", true);
       else ign.push({ t:"la riga della FH (passo 2)", fino:3, col:true });
     }
     var g = singoli(s);
     for (i = 0; i < g.length; i++) p(2, g[i].t, false, g[i].k);
+    // fin qui la Tab. 3 del FU; nel tipo 2 si aggiunge la Tab. 7 della ESC 2023, e vale la piu' alta (scelta del medico, 24/12/2026)
+    for (i = 0; i < pres.length; i++) if (c25 === null || pres[i].cat > c25) c25 = pres[i].cat;
+    if (q) {
+      if (s.asc) c23 = 3;
+      if (s.ckd && (s.ckdc === "g30" || s.ckdc === "g45")) {
+        c23 = 3;
+        if (s.ckdc === "g45") p(3, "diabete di tipo 2 con eGFR 30–44: danno d'organo severo per la ESC 2023", true, "dm23");
+      }
+      if (q.stato === "ok") {
+        if (c23 === null || q.c23 > c23) c23 = q.c23;
+        p(q.cat, "SCORE2-Diabetes " + virg(q.r) + "%" + (q.basso23 ? ": basso per la ESC 2023; per l'LDL-C la riga del FU" : ", fascia della ESC 2023"), true, q.basso23 ? "basso23" : "dm23");
+      } else if (c23 !== 3) { mancaDm = "s2d"; ign.push({ t:"lo SCORE2-Diabetes", fino:3, col:false }); }
+    } else if (s.dm && s.dmt !== "1") { mancaDm = "tipo"; ign.push({ t:"il tipo di diabete", fino:3, col:false }); }
+    // tipo 1 con un fattore singolo molto alto: nessun punteggio sceglie fra alto e molto alto, nemmeno se l'alto e' gia' certo per un'altra riga
+    else if (s.dm && g.length) ign.push({ t:"un punteggio per il tipo 1", fino:3, col:false });
     // un valore fuori dall'intervallo dello strumento vale come mancante: non esclude il fattore singolo (ricontrollo R1)
     if (!ok(s.ldl)) ign.push({ t:"l'LDL-C non trattato", fino:2, col:true });
     else if (!inDom(mm(s.ldl, s.u), "ldl")) ign.push({ t:"un LDL-C non trattato dentro l'intervallo dello strumento", fino:2, col:true });
@@ -669,7 +722,9 @@ html.js.motore-ko #nomotore{display:block}
       else ign.push({ t:"lo score", fino:3, col:false });
     }
     for (i = 0; i < pres.length; i++) if (pres[i].cat > max) max = pres[i].cat;
-    o = { pres:pres, fuoriTab:fuoriTab, max:max, cat:null, tipo:null, perche:"", scoreCat:scoreCat };
+    o = { pres:pres, fuoriTab:fuoriTab, max:max, cat:null, tipo:null, perche:"", scoreCat:scoreCat, q:q, c23:c23, c25:c25, mancaDm:max === 3 ? "" : mancaDm, basso23:false };
+    // «riga moderato» solo se nient'altro porta al moderato
+    if (max === 1) { o.basso23 = true; for (i = 0; i < pres.length; i++) if (pres[i].cat === 1 && pres[i].x !== "basso23") o.basso23 = false; }
     if (max === 3) { o.cat = 3; o.tipo = "certa"; }
     else if (!s.conf) { o.tipo = "attesa"; o.perche = "conferma di aver valutato le condizioni del passo 2"; }
     else {
@@ -681,7 +736,10 @@ html.js.motore-ko #nomotore{display:block}
       else { o.cat = max; o.tipo = "certa"; }
     }
     // fattore singolo molto alto e score non calcolabile qui: uno SCORE2 >=20% darebbe il molto alto (Tab. 3), quindi due righe
-    if (o.cat === 2 && o.tipo === "almeno" && singoloSenzaScore(s, c)) o.forse = [2, 3];
+    // nel diabete lo SCORE2 non si usa a nessuna eta': finche' non c'e' uno SCORE2-Diabetes utilizzabile valgono le due righe, e l'obiettivo
+    // e' quello del molto alto (scelta del medico, 25/12/2026; 2019 p. 121 «in genere alto o molto alto»). Con il punteggio vale il punteggio;
+    // nel tipo 1 un punteggio non c'e', e vale anche da >=10 anni, con un altro fattore o con eGFR 30-59 (scelta del medico, 25/12/2026)
+    if (o.cat === 2 && o.tipo === "almeno" && (s.dm ? singoli(s).length > 0 && !(q && q.stato === "ok") : !def && singoloSenzaScore(s, c))) o.forse = [2, 3];
     // la sopravvivenza di base di SCORE2-OP a tre o quattro decimali: se cambia la categoria, «al confine»
     if (o.cat !== null && scoreCat !== null && scoreCat === o.cat && ok(c.r3)) {
       var f3 = fascia(c.r3), altri = -1;
@@ -807,12 +865,12 @@ html.js.motore-ko #nomotore{display:block}
       P64 = "FU p. 4364", P66 = "FU p. 4366", P67 = "FU p. 4367", T5 = "2019 Tab. 5, p. 126", P127 = "2019, p. 127", P130 = "2019, p. 130",
       P132 = "2019, p. 132", P152 = "2019, Box 6, p. 152", P153 = "2019, p. 153", E50 = "ESC 2021, p. 3250", E51 = "ESC 2021, Tab. 5, p. 3251",
       C46 = "ESC 2021, Fig. 3, p. 3246", C47 = "ESC 2021, Fig. 3, p. 3247", SM2 = "SCORE2, Suppl. methods Tables 2–4", SMOP = "SCORE2-OP, Suppl. Methods Tables 1–3",
-      OP58 = "SCORE2-OP, p. 2458", OP61 = "SCORE2-OP, p. 2461";
+      OP58 = "SCORE2-OP, p. 2458", OP61 = "SCORE2-OP, p. 2461", D23 = "ESC 2023 diabete, ";
   var MODS = ["m_fam", "m_etnia", "m_stress", "m_depr", "m_obes", "m_inatt", "m_imm", "m_psi", "m_meno", "m_preecl", "m_hiv", "m_osas", "m_crp", "m_lpa", "m_placca"];
 
   function S() {
     var s = { eta:num("eta"), sesso:radio("sesso"), reg:radio("reg") || "moderata",
-              asc:ck("asc"), estremo:ck("estremo"), img:ck("img"), dm:ck("dm"), dmc:radio("dmc"), ckd:ck("ckd"), ckdc:radio("ckdc"),
+              asc:ck("asc"), estremo:ck("estremo"), img:ck("img"), dm:ck("dm"), dmc:radio("dmc"), dmt:radio("dmt"), s2d:num("s2d"), ckd:ck("ckd"), ckdc:radio("ckdc"),
               fh:ck("fh"), fhc:radio("fhc"), gen:ck("gen"), ter:ck("ter"), grav:ck("grav"), conf:ck("conf"),
               fumo:radio("fumo"), pas:num("pas"), pad:num("pad"), u:radio("u") || "mg", ct:num("ct"), hdl:num("hdl"), ldl:num("ldl"),
               cac:radio("cac") || "nm", scelta:radio("scelta"), mods:[], nmod:0 }, i;
@@ -841,7 +899,7 @@ html.js.motore-ko #nomotore{display:block}
       for (i = 0; i < c.motivi.length; i++) {
         t = c.motivi[i];
         if (t.k === "asc" || t.k === "img" || t.k === "cac") lab = "<b>" + t.t + "</b>: la categoria è già molto alta" + pgs(T3) + ", e i due modelli vengono da persone senza ASCVD clinica e senza ipolipemizzanti" + pgs(P67) + ".";
-        else if (t.k === "dm") lab = "<b>Diabete</b>: lo SCORE2 si raccomanda solo senza diabete" + pgs(R1) + ", e i punteggi della popolazione generale non si usano nel diabete " + corPill("III", "C") + pgs(P127) + ". Nel diabete di tipo 2 senza ASCVD il FU rimanda allo <b>SCORE2-Diabetes</b> della ESC 2023 sul diabete" + pgs(P66) + ": questo strumento non lo calcola (capitolo 19).";
+        else if (t.k === "dm") lab = "<b>Diabete</b>: lo SCORE2 si raccomanda solo senza diabete" + pgs(R1) + ", e i punteggi della popolazione generale non si usano nel diabete " + corPill("III", "C") + pgs(P127) + ". Nel diabete di tipo 2 senza ASCVD il FU rimanda allo <b>SCORE2-Diabetes</b> della ESC 2023 sul diabete" + pgs(P66) + ": lo calcola il <b>Tool Rischio diabete</b>, e il suo valore si scrive al passo 2.";
         else if (t.k === "ckd") lab = "<b>Malattia renale cronica</b>: lo SCORE2 si raccomanda solo senza" + pgs(R1) + "; la categoria la dà l'eGFR" + pgs(T3) + ".";
         else if (t.k === "fh") lab = "<b>FH</b>: è un disturbo genetico dei lipidi, fuori dallo SCORE2" + pgs(R1) + "; i punteggi della popolazione generale non si usano nella FH " + corPill("III", "C") + pgs(P127) + ".";
         else if (t.k === "gen") lab = "<b>Disturbo genetico o raro dei lipidi o della pressione</b>: fuori dallo SCORE2" + pgs(R1) + ".";
@@ -878,43 +936,115 @@ html.js.motore-ko #nomotore{display:block}
   }
 
   // (a2) · il fattore singolo molto alto: lo score si calcola lo stesso, vale la categoria piu' alta (scelta del medico, 27/11/2026)
-  function notaSing(s, c) {
+  function notaSing(s, c, k) {
     var g = singoli(s), l = [], i;
     if (!g.length || !c || c.stato === "no" || c.stato === "contra") return "";
     for (i = 0; i < g.length; i++) l.push(g[i].t);
     var ldl = "", j;
     for (j = 0; j < g.length; j++) if (g[j].k === "ldl") ldl = " La 2019 non usava lo SCORE con LDL-C &gt;4,9 mmol/L, in una riga che il FU ha sostituito" + pgs(P127) + ".";
     if (c.stato === "ok") return nota("info", "<b>Fattore singolo molto alto</b> (" + l.join("; ") + "): da solo dà almeno il rischio alto" + pgs(T3) +
-      ". Lo SCORE2 si calcola lo stesso e vale la categoria più alta: la Rec. Table 1 non esclude queste persone" + pgs(R1) + ", e la 2019 le dice a rischio alto o molto alto" + pgs("2019, p. 121") +
+      ". Lo SCORE2 si calcola lo stesso e vale la categoria più alta: la Rec. Table 1 non esclude queste persone" + pgs(R1) + ", e per la 2019 sono in genere a rischio alto o molto alto" + pgs("2019, p. 121") +
       " (scelta del medico, 27/11/2026)." + ldl);
+    if (s.dm && s.fh) return nota("", "<b>Fattore singolo molto alto</b> (" + l.join("; ") + "): da solo dà almeno il rischio alto" + pgs(T3) +
+      ". Nel diabete e nella FH lo SCORE2 non si usa" + pgs(R1) + ", e la FH con il diabete è già rischio molto alto" + pgs(T3 + "; 2019, p. 168") + "." + ldl);
+    if (s.dm && s.dmt !== "1") return nota("", "<b>Fattore singolo molto alto</b> (" + l.join("; ") + "): da solo dà almeno il rischio alto" + pgs(T3) +
+      ". Nel diabete lo SCORE2 non si usa" + pgs(R1) + ": nel tipo 2, fra 40 e 69 anni, conta lo SCORE2-Diabetes, e da 20% in su il rischio è molto alto" + pgs(D23 + "Tab. 7, p. 4060") + (k.forse ? ". Per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + dueRighe(s, k) : ".") + ldl);
+    // tipo 1: lo SCORE2 non si usa; la 2019 lascia aperti l'alto e il molto alto (scelta del medico, 25/12/2026)
+    if (s.dm) return nota("", "<b>Fattore singolo molto alto</b> (" + l.join("; ") + "): da solo dà almeno il rischio alto" + pgs(T3) +
+      ". Nel diabete lo SCORE2 non si usa" + pgs(R1) + ", e per il tipo 1 qui non c'è un altro punteggio. Per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + dueRighe(s, k) + ldl);
+    if (esclusoScore(s)) return nota("", "<b>Fattore singolo molto alto</b> (" + l.join("; ") + "): da solo dà almeno il rischio alto" + pgs(T3) +
+      ". " + esclusoScore(s) + (k.forse ? ", a nessuna età. Per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + dueRighe(s, k) : ".") + ldl);
     return nota("", "<b>Fattore singolo molto alto</b> (" + l.join("; ") + "): da solo dà almeno il rischio alto" + pgs(T3) +
       ". Lo SCORE2 si calcolerebbe lo stesso (scelta del medico, 27/11/2026), ma qui non c'è: " + (c.stato === "eta" ? "l'età è fuori da 40–89 anni" : "manca un dato, o un valore è fuori scala") +
-      ". Uno SCORE2 o SCORE2-OP ≥20% darebbe il molto alto" + pgs(T3) + ", e la 2019 dice rischio alto o molto alto" + pgs("2019, p. 121") + ": la decisione mostra le due righe." + ldl);
+      ". Uno SCORE2 o SCORE2-OP ≥20% darebbe il molto alto" + pgs(T3) + ", e per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + dueRighe(s, k) + ldl);
   }
 
+  // la frase solo dove la decisione le mostra davvero: in gravidanza al suo posto c'e' il divieto dei farmaci
+  function dueRighe(s, k) { return k.forse && !s.grav ? ": la decisione mostra le due righe." : "."; }
+  // chi non ha il diabete ma resta fuori dallo SCORE2 a qualunque eta': FU Rec. Table 1, p. 4367, e per la terapia in corso il testo della stessa pagina
+  function esclusoScore(s) {
+    var a = [], tab = s.ckd || s.gen || s.fh;
+    if (s.ckd) a.push("una malattia renale cronica");
+    if (s.fh) a.push("una FH");
+    if (s.gen) a.push("un disturbo genetico o raro dei lipidi o della pressione");
+    if (s.ter) a.push("una terapia ipolipemizzante in corso");
+    if (!a.length) return "";
+    return "Con " + (a.length > 1 ? a.slice(0, -1).join(", ") + " e " + a[a.length - 1] : a[0]) + " lo SCORE2 non si usa" + pgs((tab ? R1 : "") + (tab && s.ter ? "; " : "") + (s.ter ? P67 : ""));
+  }
+  // nel diabete: quale punteggio sceglierebbe fra alto e molto alto, e perche' qui non c'e'
+  function percheForse(s, k) {
+    var t = "Nel diabete lo SCORE2 non si usa" + pgs(R1);
+    if (s.dmt === "1") return t + ", e per il tipo 1 qui non c'è un altro punteggio che scelga fra i due.";
+    t += "; nel tipo 2 sceglie lo SCORE2-Diabetes, molto alto da 20% in su" + pgs(D23 + "Tab. 7, p. 4060") + ", ";
+    if (!k.q) return t + "ma qui manca il tipo di diabete (passo 2).";
+    if (k.q.stato === "cond") return t + "ma con un disturbo genetico dei lipidi o della pressione non vale" + pgs(D23 + "suppl., p. 6") + ".";
+    if (ok(s.eta) && inDom(s.eta, "eta") && (s.eta < S2DM.min || s.eta >= S2DM.max)) return t + "ma a questa età non c'è.";
+    return t + "ma qui " + (k.q.stato === "anni" ? "manca l'età, e senza non si sa se il valore scritto conta: vale fra 40 e 69 anni." : (k.q.stato === "fuori" ? "è fuori scala." : "manca."));
+  }
+  function notaForse(s, k, righe) {
+    return nota("", "<b>Almeno alto</b>: con livelli molto alti di un singolo fattore per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + ". " + (s.dm ? percheForse(s, k) : esclusoScore(s) + ", quindi qui nessun punteggio sceglie fra i due.") +
+      (righe ? " Le due righe, una sotto l'altra; " : " ") + (s.dm ? (righe ? "finché" : "Finché") + " non si sa, l'obiettivo è" : "l'obiettivo mostrato è") + " quello del molto alto: è una <b>scelta nostra</b>, la più prudente.");
+  }
+  function fhFuma(s) { return !!(s.fh && s.fhc === "senza" && !s.dm && s.fumo === "si"); }
+
+  // (b0) · il diabete: ESC 2023, Tab. 7, p. 4060, accanto alla Tab. 3 del FU
+  function obT(cat, u) { return "&lt;" + fob(OB[u][cat], u) + " " + un(u) + " (&lt;" + fob(OB[ou(u)][cat], ou(u)) + " " + un(ou(u)) + ")"; }
+  function notaDm(s, k) {
+    var h = "", q = k.q, u = s.u, alto23;
+    if (!s.dm) return "";
+    if (k.mancaDm === "tipo") return nota("", "<b>Tipo 1 o tipo 2?</b> Segnalo al passo 2. Nel tipo 2 la ESC 2023 sul diabete può portare la categoria più in alto" + pgs(D23 + "Tab. 7, p. 4060") + ".");
+    if (!q) return "";
+    if (k.mancaDm === "s2d") {
+      alto23 = " Da 20% in su il rischio sarebbe molto alto" + pgs(D23 + "Tab. 7, p. 4060") + ", con LDL-C " + obT(3, u) + " e almeno il 50% in meno.";
+      if (q.stato === "cond") h += nota("", "<b>Lo SCORE2-Diabetes non vale</b> con un disturbo genetico dei lipidi o della pressione" + pgs(D23 + "suppl., p. 6") + ": il valore scritto non si usa.");
+      else if (ok(s.eta) && inDom(s.eta, "eta") && (s.eta < S2DM.min || s.eta >= S2DM.max)) h += nota("", "<b>A questa età lo SCORE2-Diabetes non c'è</b>: vale fra 40 e 69 anni" + pgs(D23 + "p. 4060") + (q.stato === "eta" ? ", e il valore scritto non si usa" : "") + ". Un rischio molto alto non è escluso." +
+        (s.eta < S2DM.min ? " Sotto i 40 anni i fattori di rischio si valutano caso per caso" + pgs(D23 + "nota d, p. 4061") + "." : ""));
+      else if (q.stato === "anni") h += nota("", "<b>Lo SCORE2-Diabetes senza l'età</b>: vale fra 40 e 69 anni" + pgs(D23 + "p. 4060") + ". Scrivi l'età al passo 1, e il valore conta." + alto23);
+      else h += nota("", "<b>" + (q.stato === "fuori" ? "SCORE2-Diabetes fuori scala" : "Manca lo SCORE2-Diabetes") + "</b>: vuoto non vuol dire basso." + alto23 + " Lo calcola il <b>Tool Rischio diabete</b>.");
+    }
+    if (k.cat === null) return h;
+    if (k.basso23) h += nota("info", "<b>«Basso» non è lo stesso nelle due linee guida</b>: sotto 5% per la ESC 2023" + pgs(D23 + "Tab. 7, p. 4060") + ", sotto 2% per il FU, dove da 2 a meno di 10% è moderato" + pgs(T3) +
+      ". Con " + virg(q.r) + "% l'obiettivo è quello della riga «moderato», " + obT(1, u) + ". È una <b>scelta nostra</b>, la più prudente: quella tabella nomina lo SCORE2, non lo SCORE2-Diabetes.");
+    else if (k.c23 !== null && k.c25 !== null && k.c23 !== k.c25) h += nota("info", "<b>Le due tabelle non concordano: per l'LDL-C vale la più alta</b>, qui " + CATN[Math.max(k.c23, k.c25)] + ". Per " +
+      (k.c23 > k.c25 ? "il FU sarebbe " + CATN[k.c25] + pgs(T3) + ", con LDL-C " + obT(k.c25, u) : "la ESC 2023" + (s.dmc === "danno" ? ", se il danno d'organo non è severo," : "") + " sarebbe " + CATN[k.c23] + pgs(D23 + "Tab. 7, p. 4060") + (k.c23 === 0 ? ", senza un obiettivo" : ", con LDL-C " + obT(k.c23, u))) +
+      ". È una <b>scelta nostra</b>, la più prudente: nessuna delle due fonti lo scrive.");
+    else if (k.c23 !== null && k.c25 === null && k.fuoriTab.length) h += nota("info", "La Tab. 3 del FU non ha una riga per questa persona: la categoria viene dalla ESC 2023 sul diabete" + pgs(D23 + "Tab. 7, p. 4060") + ".");
+    return h;
+  }
   // (b) · la categoria
   function bloccoCat(s, c, k, e) {
     var h = "", i, lst = [];
-    for (i = 0; i < k.pres.length; i++) if (!k.pres[i].score) lst.push(k.pres[i].t + " → " + CATN[k.pres[i].cat]);
+    for (i = 0; i < k.pres.length; i++) if (!k.pres[i].score) lst.push(k.pres[i].t + " → " + (k.pres[i].x === "basso23" ? "«moderato»" : CATN[k.pres[i].cat]));
     if (k.cat === null) {
       if (k.tipo === "attesa") h = '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + k.perche + (k.max >= 0 ? "; per ora almeno " + CATN[k.max] : "") + "</span></div>";
       else {
         var perche = c.stato === "eta" ? "l'età è fuori da SCORE2 e SCORE2-OP" : (c.stato === "no" ? "lo score qui non si usa (" + c.motivi.map(function (x) { return x.t; }).join(", ") + ")" : "lo score non c'è");
         h = '<div class="esito">' + chip("kx", "—") + '<span class="muted">nessuna categoria</span></div>' +
-          nota("", "Nessuna condizione della Tab. 3 dà una categoria" + (k.fuoriTab.length ? " (la tabella non ha una riga per " + k.fuoriTab.join(" né per ") + ")" : "") + pgs(T3) + ", e " + perche + ": la categoria la decide il medico.");
+          nota("", "Nessuna condizione della Tab. 3 dà una categoria" + (k.fuoriTab.length ? " (la tabella non ha una riga per " + k.fuoriTab.join(" né per ") + ")" : "") + pgs(T3) + ", e " + perche + ": la categoria la decide il medico" + (k.mancaDm === "s2d" ? ", oppure la dà lo SCORE2-Diabetes" : "") + ".");
       }
     } else {
-      var lab = (k.tipo === "almeno" ? "almeno " : (k.alMassimo ? "al massimo " : "")) + CATN[k.cat];
-      h = '<div class="esito"><span class="big">Rischio ' + lab + "</span>" + chip(CATK[k.cat], k.confine ? "al confine: " + CATN[k.confine[0]] + " / " + CATN[k.confine[1]] : CATN[k.cat]) + "</div>";
+      var lab = (k.tipo === "almeno" ? "almeno " : (k.alMassimo ? "al massimo " : "")) + (k.basso23 ? "basso per la ESC 2023" : CATN[k.cat]);
+      h = '<div class="esito"><span class="big">Rischio ' + lab + "</span>" + chip(CATK[k.cat], k.basso23 ? "per l'LDL-C: riga «moderato»" : k.confine ? "al confine: " + CATN[k.confine[0]] + " / " + CATN[k.confine[1]] : CATN[k.cat]) + "</div>";
       if (k.scoreCat !== null && k.scoreCat === k.cat) lst.push(c.modello + " " + (c.limite === "max" ? "≤" : "") + fmtR(c.r) + " → " + CATN[k.scoreCat] + " (" + CATR[k.scoreCat] + ")");
       else if (k.scoreCat !== null) lst.push(c.modello + " " + fmtR(c.r) + " → " + CATN[k.scoreCat] + ", ma una condizione porta più in alto");
-      h += '<div class="tx">Basta una condizione, e vale la più alta' + pgs(T3) + ":</div><ul class=\"lista\"><li>" + lst.join("</li><li>") + "</li></ul>";
-      if (k.tipo === "almeno" && k.forse) h += nota("", "<b>«Almeno»</b>: c'è un fattore singolo molto alto e lo score qui non si può calcolare, e la Tab. 3 mette questa persona almeno qui. Il molto alto lo darebbero le altre condizioni della tabella (ASCVD anche all'imaging, diabete con danno d'organo, eGFR &lt;30, FH con un altro fattore maggiore) <b>o uno SCORE2 o SCORE2-OP ≥20%</b>" + pgs(T3) + "; la 2019 dice rischio alto o molto alto" + pgs("2019, p. 121") + ": la decisione mostra le due righe.");
-      else if (k.tipo === "almeno") h += nota("", "<b>«Almeno»</b>: lo score qui non si calcola, e la Tab. 3 mette questa persona almeno qui. Il molto alto lo darebbero solo le altre condizioni della tabella (ASCVD anche all'imaging, diabete con danno d'organo, eGFR &lt;30, FH con un altro fattore maggiore).");
+      h += '<div class="tx">Basta una condizione, e vale la più alta' + pgs(T3 + (k.q ? "; " + D23 + "Tab. 7, p. 4060" : "")) + ":</div><ul class=\"lista\"><li>" + lst.join("</li><li>") + "</li></ul>";
+      if (k.tipo === "almeno" && k.forse && s.dm) h += nota("", "<b>«Almeno»</b>: c'è un fattore singolo molto alto, e la Tab. 3 mette questa persona almeno qui. Nel diabete lo SCORE2 non si usa" + pgs(R1) + ": il molto alto lo darebbero " + (s.dmt === "1" ? "solo " : "") + "le altre condizioni della tabella (ASCVD anche all'imaging, diabete con danno d'organo, eGFR &lt;30, FH)" + pgs(T3) +
+        (s.dmt === "1" ? "" : " <b>o, nel tipo 2, uno SCORE2-Diabetes ≥20% o un eGFR &lt;45</b>" + pgs(D23 + "Tab. 7, p. 4060")) + ". Per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + dueRighe(s, k));
+      else if (k.tipo === "almeno" && k.forse && esclusoScore(s)) h += nota("", "<b>«Almeno»</b>: c'è un fattore singolo molto alto, e la Tab. 3 mette questa persona almeno qui. " + esclusoScore(s) + ": il molto alto lo darebbero solo le altre condizioni della tabella (ASCVD anche all'imaging, diabete con danno d'organo, eGFR &lt;30, FH con un altro fattore maggiore)" + pgs(T3) + ". Per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + dueRighe(s, k));
+      else if (k.tipo === "almeno" && k.forse) h += nota("", "<b>«Almeno»</b>: c'è un fattore singolo molto alto e lo score qui non si può calcolare, e la Tab. 3 mette questa persona almeno qui. Il molto alto lo darebbero le altre condizioni della tabella (ASCVD anche all'imaging, diabete con danno d'organo, eGFR &lt;30, FH con un altro fattore maggiore) <b>o uno SCORE2 o SCORE2-OP ≥20%</b>" + pgs(T3) + "; per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + dueRighe(s, k));
+      else if (k.tipo === "almeno") h += nota("", "<b>«Almeno»</b>: lo score qui non si calcola, e la Tab. 3 mette questa persona almeno qui. Il molto alto lo darebbero solo le altre condizioni della tabella (ASCVD anche all'imaging, diabete con danno d'organo, eGFR &lt;30, FH con un altro fattore maggiore)" +
+        (k.mancaDm ? " <b>o, nel tipo 2, uno SCORE2-Diabetes ≥20% o un eGFR &lt;45</b>" + pgs(D23 + "Tab. 7, p. 4060") : "") + ".");
       if (k.alMassimo) h += nota("", "<b>«Al massimo»</b>: il numero è calcolato al bordo della carta, quindi la categoria vera può essere più bassa. La decisione si legge sulla categoria più alta possibile.");
     }
     if (s.asc) h += nota("info", "<b>Prevenzione secondaria</b>: con ASCVD clinica la riga della Tab. 4 è quella del molto alto in prevenzione secondaria" + pgs(T4) + ".");
-    else if (k.cat === 3) h += nota("info", "<b>Prevenzione primaria</b>: senza ASCVD clinica nota (nota g della Rec. Table 1" + pgs(R1) + "), anche con un'ASCVD vista solo all'imaging.");
+    else if (k.cat === 3) h += nota("info", "<b>Prevenzione primaria</b>: senza ASCVD clinica nota (nota g della Rec. Table 1" + pgs(R1) + "), anche con un'ASCVD vista solo all'imaging." + (s.img ? " Nel <b>Tool Combinazione LDL</b> scegli invece «ASCVD documentata · prevenzione secondaria»: segue la Tab. 3, che mette la placca significativa nell'ASCVD documentata" + pgs(T3) +
+      ". L'obiettivo è lo stesso, la classe no: lì " + corPill("I", "A") + ", qui " + (s.fh ? corPill("IIa", "C") : corPill("I", "C")) + pgs(P132) + "." : ""));
+    if (s.fh && s.dm && s.fhc !== "con") h += nota("info", "<b>Con la FH il diabete è l'altro fattore maggiore</b>: rischio molto alto" + pgs(T3 + "; 2019, p. 168") +
+      (s.fhc === "senza" ? ", anche se al passo 2 è segnato «senza altri fattori maggiori»" : ", senza aspettare la risposta sulla FH al passo 2") + ". La fonte scrive «un altro fattore di rischio maggiore» senza dire quali; il diabete, di qualunque tipo, è nell'elenco della linea guida sulla prevenzione" + pgs("ESC 2021, p. 3299") + ".");
+    // FH «senza altri fattori» in chi fuma: un avviso, la categoria non cambia da sola (scelta del medico, 25/12/2026)
+    if (fhFuma(s) && k.cat !== 3) h += nota("", "<b>«Senza altri fattori maggiori», ma fuma</b>: il fumo è fra i fattori di rischio maggiori della linea guida sulla prevenzione" + pgs("ESC 2021, p. 3299") + ", e la FH con un altro fattore maggiore è a rischio molto alto" + pgs(T3 + "; 2019, p. 168") +
+      ", con LDL-C " + obT(3, s.u) + " e almeno il 50% in meno. La Tab. 3 non dice quali sono i fattori: la categoria qui non cambia da sola. Se il fumo lo conti, al passo 2 segna «con un altro fattore di rischio maggiore».");
+    h += notaDm(s, k);
     if (e.scelta) h += nota("ok", "<b>Categoria scelta dopo i modificatori: " + CATN[e.cat] + "</b>. La decisione e l'obiettivo qui sotto la seguono.");
     return h;
   }
@@ -967,11 +1097,15 @@ html.js.motore-ko #nomotore{display:block}
     } else if (an && !an.oltre75) h += nota("spenta", "Fino a 75 anni la statina in prevenzione primaria si raccomanda secondo il livello di rischio " + corPill("I", "A") + pgs(P153) + ".");
     return { h:h, d:d, an:an };
   }
-  function bloccoObiettivo(cat, sec, s) {
+  function bloccoObiettivo(cat, sec, s, riga, forse) {
     var o = obiettivo(cat, sec, s), h = "", u = s.u;
-    h += '<h3 class="sep">Obiettivo di LDL-C — rischio ' + CATN[cat] + (sec ? ", prevenzione secondaria" : "") + "</h3>";
+    h += '<h3 class="sep">Obiettivo di LDL-C — ' + (riga ? "riga «moderato» del FU" : (forse ? "finché non si sa, " : "") + "rischio " + CATN[cat]) + (sec ? ", prevenzione secondaria" : "") + "</h3>";
     h += passo(true, "◎", "LDL-C <b>&lt;" + fob(o.v, u) + " " + un(u) + "</b> (&lt;" + fob(OB[ou(u)][cat], ou(u)) + " " + un(ou(u)) + ")" + (o.cinquanta ? " <b>e</b> riduzione <b>≥50%</b> dal basale" : "") + " " + corPill(o.cl[0], o.cl[1]) + pgs(P132 + "; " + F1) +
       (cat === 3 && !sec && s.fh ? ". Con FH a rischio molto alto in prevenzione primaria la classe è IIa C" : "") + ".");
+    if (forse) h += passo(false, "·", "Se il rischio è alto e non molto alto: LDL-C " + obT(2, u) + " e almeno il 50% in meno " + corPill("I", "A") + pgs(P132) + ". È la riga dove la Tab. 3 mette, almeno, chi ha un fattore singolo molto alto" + pgs(T3) + ".");
+    if (s.dm && s.dmt === "2") h += passo(false, "·", riga || cat === 0 ? "La ESC 2023 sul diabete a rischio basso non dà un obiettivo, perché mancano le prove" + pgs(D23 + "p. 4075") + "." :
+      "Nel diabete di tipo 2 la ESC 2023, a rischio " + CATN[cat] + ": LDL-C " + obT(cat, u) + (cat >= 2 ? " e almeno il 50% in meno " : " ") + (cat === 3 ? corPill("I", "B") + pgs(D23 + "p. 4077") : corPill("I", "A") + pgs(D23 + "p. 4076")) +
+      (cat === 3 && !sec ? ". Anche la 2019 ha una riga sua per il tipo 2 a rischio molto alto: stesso obiettivo, " + corPill("I", "A") + pgs("2019, p. 155") : "") + ".");
     if (o.cinquanta && ok(s.ldl)) h += passo(false, "=", "Dal basale di " + fv(s.ldl, u) + " " + un(u) + " la metà è " + fv(o.meta, u) + ": le due condizioni insieme chiedono LDL-C <b>" + (o.meta < o.v ? "≤" + fv(o.meta, u) : "&lt;" + fob(o.v, u)) + " " + un(u) + "</b> (il più basso dei due). La combinazione che in media ci arriva la dice il Tool Combinazione LDL.");
     if (o.estremo) h += passo(false, "!", "Eventi ricorrenti in statina alla dose massima tollerata, o malattia polivascolare: «rischio estremo», obiettivo <b>&lt;" + fob(o.estremo, u) + " " + un(u) + "</b> (&lt;" + fob(OB.estremo[ou(u)], ou(u)) + " " + un(ou(u)) + ") " + corPill("IIb", null) + pgs(F1) + "; la riga del 2019 è per il secondo evento entro 2 anni " + corPill("IIb", "B") + pgs(P132) + ".");
     if (o.nh !== null) h += passo(false, "·", "Obiettivo secondario: non-HDL-C &lt;" + fob(o.nh, u) + " " + un(u) + " (&lt;" + fob(NHOB[ou(u)][cat], ou(u)) + " " + un(ou(u)) + ")" + pgs(P132) + ".");
@@ -983,7 +1117,7 @@ html.js.motore-ko #nomotore{display:block}
     if (s.grav) return { h:h + nota("stop", "<b>Gravidanza, gravidanza programmata o allattamento</b>: niente ipolipemizzanti quando la gravidanza si pianifica, in gravidanza e in allattamento; nell'FH grave si possono considerare i sequestranti degli acidi biliari, che non si assorbono, e/o l'aferesi delle LDL" + pgs(P152) + " — ma la colestiramina, il solo sequestrante in commercio in Italia, nella sua scheda tecnica è controindicata in gravidanza e in allattamento: vale la più prudente, la scheda (Tool Ipolipemizzanti). La Tab. 4 qui non si applica."), bar:["k4", "no in gravidanza"] };
     if (c.stato === "contra") return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">valori in contraddizione (passo 4)</span></div>', bar:null };
     if (e.cat === null) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + (k.tipo === "attesa" ? "serve la categoria: " + k.perche : "nessuna categoria (passo 5)") + "</span></div>", bar:null };
-    if (!ok(s.ldl)) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">serve l\'LDL-C non trattato (passo 3): la Tab. 4 incrocia categoria e LDL-C' + pgs(T4) + "</span></div>" + bloccoObiettivo(e.cat, sec, s), bar:null };
+    if (!ok(s.ldl)) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">serve l\'LDL-C non trattato (passo 3): la Tab. 4 incrocia categoria e LDL-C' + pgs(T4) + "</span></div>" + (s.dm && k.forse && !e.scelta ? notaForse(s, k, false) + bloccoObiettivo(k.forse[1], sec, s, false, true) : bloccoObiettivo(e.cat, sec, s, k.basso23 && !e.scelta)), bar:null };
     if (!inDom(ldlM, "ldl")) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">LDL-C fuori dall\'intervallo che lo strumento accetta (0,3–20 mmol/L)</span></div>', bar:null };
     if (s.ter) h += nota("info", "Già in terapia: la colonna è quella dell'LDL-C <b>non trattato</b>" + pgs(T4) + ". Se non lo conosci, il basale si stima dal farmaco in corso" + pgs(P132 + ", nota d") + ": lo fa il Tool Combinazione LDL.");
     if (!e.scelta && k.confine) {
@@ -996,10 +1130,12 @@ html.js.motore-ko #nomotore{display:block}
     if (!e.scelta && k.forse) {
       // fattore singolo molto alto, score non calcolato: alto o molto alto (Tab. 3), le due righe (ricontrollo R1)
       r = decRiga(k.forse[0], sec, col, s); r2 = decRiga(k.forse[1], sec, col, s);
-      h += nota("", "<b>Alto o molto alto</b>: con livelli molto alti di un singolo fattore la 2019 dice rischio alto o molto alto" + pgs("2019, p. 121") + "; per il FU uno SCORE2 o SCORE2-OP ≥20% darebbe il molto alto" + pgs(T3) +
+      // finche' nessun punteggio sceglie fra i due l'obiettivo e' quello del molto alto (scelta del medico, 25/12/2026, dichiarata come nostra)
+      if (s.dm || esclusoScore(s)) h += notaForse(s, k, true);
+      else h += nota("", "<b>Alto o molto alto</b>: con livelli molto alti di un singolo fattore per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + "; per il FU uno SCORE2 o SCORE2-OP ≥20% darebbe il molto alto" + pgs(T3) +
         ", e qui lo score non si può calcolare. Le due righe, una sotto l'altra; l'obiettivo è quello del molto alto finché lo SCORE2 non lo esclude.");
-      h += '<div class="ed"><div class="edt">Se alto (SCORE2 &lt;20%)</div>' + r.h + "</div>" + '<div class="ed prev"><div class="edt">Se molto alto (SCORE2 ≥20%)</div>' + r2.h + "</div>";
-      h += bloccoObiettivo(k.forse[1], sec, s);
+      h += '<div class="ed"><div class="edt">Se alto' + (s.dm || esclusoScore(s) ? "" : " (SCORE2 &lt;20%)") + '</div>' + r.h + "</div>" + '<div class="ed prev"><div class="edt">Se molto alto' + (s.dm || esclusoScore(s) ? "" : " (SCORE2 ≥20%)") + '</div>' + r2.h + "</div>";
+      h += bloccoObiettivo(k.forse[1], sec, s, false, s.dm);
       var uguale = r.d.cella === r2.d.cella && String(r.d.cl) === String(r2.d.cl);
       var bf = uguale ? CELLAB[r2.d.cella] + (r2.d.cl ? " · " + r2.d.cl[0] + " " + r2.d.cl[1] : "") : "alto o molto alto: due righe";
       if (r2.an && r2.an.oltre75 && r2.d.cella !== "v") bf = "oltre 75 anni: IIb B";
@@ -1007,8 +1143,8 @@ html.js.motore-ko #nomotore{display:block}
     }
     r = decRiga(e.cat, sec, col, s);
     h += '<div class="ed prev"><div class="edt">FU 2025 · Tab. 4 e Rec. Table 1</div>' + r.h + "</div>";
-    if (k.tipo === "almeno" && !e.scelta) h += nota("", "Categoria «almeno " + CATN[e.cat] + "»: se un'altra condizione la porta più in alto, la decisione cambia.");
-    h += bloccoObiettivo(e.cat, sec, s);
+    if (k.tipo === "almeno" && !e.scelta) h += nota("", "Categoria «almeno " + CATN[e.cat] + "»: se un'altra condizione la porta più in alto, la decisione cambia." + (k.mancaDm ? (k.mancaDm === "tipo" ? " Qui manca il tipo di diabete (passo 5)." : (k.q.stato === "vuoto" || k.q.stato === "fuori" ? " Qui manca lo SCORE2-Diabetes (passo 5)." : " Qui lo SCORE2-Diabetes non si può usare (passo 5).")) : ""));
+    h += bloccoObiettivo(e.cat, sec, s, k.basso23 && !e.scelta);
     var b = CELLAB[r.d.cella] + (r.d.cl ? " · " + r.d.cl[0] + " " + r.d.cl[1] : "");
     if (r.an && r.an.oltre75 && r.d.cella !== "v") b = r.an.ammesso ? "oltre 75 anni: IIb B" : "oltre 75 anni: decide il medico";
     return { h:h, bar:[CELLAK[r.d.cella], b], d:r.d };
@@ -1051,8 +1187,10 @@ html.js.motore-ko #nomotore{display:block}
       inc(ok(s.eta) && s.eta < ETA.min, "<b>L'età minima</b>: la riga di SCORE2 dice «&lt;70 anni» senza un minimo" + pgs(R1) + ", il testo «fra 40 e 89»" + pgs(P64) + ", il lavoro di SCORE2 fra 40 e 69. Sotto i 40 nessun numero.") +
       inc(s.asc && s.estremo, "<b>Il rischio «estremo»</b> della Fig. 1 (eventi ricorrenti in statina alla dose massima tollerata, malattia polivascolare" + pgs(F1) + ") non coincide con la riga del 2019 sul secondo evento entro 2 anni" + pgs(P132) + ".") +
       inc(!s.asc && ok(s.eta) && s.eta > ETA.anziano && e.cat !== null, "<b>L'anziano</b>: le righe di classe della Rec. Table 1 non hanno età" + pgs(R1) + "; la riga del 2019 oltre i 75 anni, che il FU non tocca, dice IIb B solo da rischio alto" + pgs(P153) + ".") +
-      inc(s.fh && s.fhc === "con", "<b>«Fattore di rischio maggiore»</b> nella FH: la Tab. 3 non dice quali" + pgs(T3) + ".") +
-      inc(k.fuoriTab.length > 0, "<b>Fuori dalla Tab. 3</b>: un diabete senza danno d'organo, da meno di 10 anni e senza altri fattori, ma non «giovane», o una malattia renale con eGFR ≥60, non stanno in nessuna riga" + pgs(T3) + "; il FU nomina lo SCORE2-Diabetes senza dargli un posto nella tabella" + pgs(P66) + ".") +
+      inc(s.fh && (s.fhc === "con" || s.dm || fhFuma(s)), "<b>«Fattore di rischio maggiore»</b> nella FH: la Tab. 3 non dice quali" + pgs(T3) + (s.dm || fhFuma(s) ? "; la ESC 2021 elenca colesterolo, pressione, fumo, diabete e adiposità" + pgs("ESC 2021, p. 3299") : "") + ".") +
+      inc(k.fuoriTab.length > 0, "<b>Fuori dalla Tab. 3</b>: un diabete senza danno d'organo, da meno di 10 anni e senza altri fattori, ma non «giovane», o una malattia renale con eGFR ≥60, non stanno in nessuna riga" + pgs(T3) + "; il FU nomina lo SCORE2-Diabetes senza dargli un posto nella tabella" + pgs(P66) + ". Nel tipo 2 lo strumento usa le fasce della ESC 2023" + pgs(D23 + "Tab. 7, p. 4060") + ".") +
+      inc(s.dm && s.dmt === "2" && s.ckd, "<b>SCORE2-Diabetes e malattia renale</b>: il supplementare della ESC 2023 mette la malattia renale cronica fra chi resta fuori dal punteggio" + pgs(D23 + "suppl., p. 6") + "; il testo lo dà a chi non ha ASCVD né danno d'organo severo, e così non esclude un eGFR 45–59 senza albuminuria" + pgs(D23 + "p. 4060") + ". Da 45 in su lo strumento usa il valore scritto, che può solo alzare la categoria.") +
+      inc(s.dm && s.dmt === "1", "<b>La ESC 2023 e il tipo 1</b>: categorie e obiettivi di LDL-C sono scritti solo per il tipo 2" + pgs(D23 + "pp. 4060 e 4076–4077") + ", e nel tipo 1 qui non si usano. La sua riga " + corPill("I", "A") + " sull'anti-PCSK9 a rischio molto alto dice «patients», senza il tipo" + pgs(D23 + "p. 4077") + "; le raccomandazioni sul tipo 1 nominano solo le statine" + pgs(D23 + "p. 4108") + ". La teniamo al solo tipo 2: è una <b>lettura nostra</b>, la stessa del Tool Combinazione LDL.") +
       inc(pa1, "<b>«PA ≥180/110»</b>: la Tab. 3 non dice se servano tutte e due" + pgs(T3) + ". Lo strumento ne chiede una sola, la lettura più prudente.");
   }
   // (f) · limiti per questa persona
@@ -1064,6 +1202,7 @@ html.js.motore-ko #nomotore{display:block}
     if (c.stato === "ok" && c.modello === "SCORE2-OP") l.push("SCORE2-OP tronca i predittori continui al 1° e al 99° percentile, che il lavoro non pubblica" + pgs(OP58) + ": dentro le classi della carta lo strumento coincide con lei; fuori, il numero è il modello senza troncamento. Il rischio a 5 anni e quello con lo scompenso, che SCORE2-OP stima, qui non si calcolano.");
     l.push("PA sistolica sotto 100 mmHg e non-HDL-C sotto 3,0 mmol/L (116 mg/dL), sotto la carta: il numero è un massimo. HDL-C accettato fra 0,7 e 3,0 mmol/L (28–116 mg/dL): scelta dello strumento, non della fonte.");
     l.push("La regione è quella del paese, per mortalità cardiovascolare nazionale" + pgs(E50) + ": per l'Italia la moderata.");
+    if (s.dm && s.dmt === "2") l.push("Lo SCORE2-Diabetes è il numero che scrivi tu: qui non si ricalcola e non si controlla.");
     l.push("Nessuna dose: le dà il Tool Ipolipemizzanti.");
     return "<li>" + l.join("</li><li>") + "</li>";
   }
@@ -1078,6 +1217,7 @@ html.js.motore-ko #nomotore{display:block}
     }
     el("subAsc").className = "sub" + (s.asc ? "" : " hide");
     el("subDm").className = "sub" + (s.dm ? "" : " hide");
+    el("rigaS2d").className = s.dm && s.dmt === "2" ? "" : "hide";
     el("subCkd").className = "sub" + (s.ckd ? "" : " hide");
     el("subFh").className = "sub" + (s.fh ? "" : " hide");
     el("paesi").innerHTML = "Regione " + REGN[s.reg] + ": " + PAESI[s.reg] + pgs(E50);
@@ -1093,13 +1233,18 @@ html.js.motore-ko #nomotore{display:block}
     el("vNh").innerHTML = nhM === null ? "—" : (nhM <= 0 ? "non positivo: controlla" : fv(s.ct - s.hdl, u) + " " + un(u) + " = " + altro(s.ct - s.hdl, u) + (nhM < CARTA.nh[0] ? " · sotto la carta" : (nhM >= CARTA.nh[1] ? " · oltre la carta" : " · colonna " + (Math.floor(nhM)) + ",0–" + Math.floor(nhM) + ",9")));
     el("vLdl").innerHTML = !ok(s.ldl) ? "—" : (!inDom(mm(s.ldl, u), "ldl") ? "fuori scala" : "= " + altro(s.ldl, u) + " · colonna " + COLN[u][colonna(s.ldl, u)]);
 
-    el("outCalc").innerHTML = bloccoCalc(s, c) + notaSing(s, c);
+    var q = k.q;
+    el("vS2d").innerHTML = !q || q.stato === "vuoto" ? "—" : (q.stato === "fuori" ? "fuori scala: si scrive in percento" : (q.stato === "anni" ? "vale fra 40 e 69 anni: manca l'età" : q.stato === "eta" ? "vale fra 40 e 69 anni: non si usa" :
+      (q.stato === "cond" ? "qui non vale: non si usa" : "ESC 2023: " + CATN[q.c23])));
+
+    el("outCalc").innerHTML = bloccoCalc(s, c) + notaSing(s, c, k);
     el("outCat").innerHTML = bloccoCat(s, c, k, e);
     el("outMod").innerHTML = bloccoMod(s, k, e, c);
     var D = bloccoDec(s, c, k, e);
     el("outDec").innerHTML = D.h;
     var hp = "";
     hp += passo(!!D.d, "→", "La combinazione che in media basta per l'obiettivo: <b>Tool Combinazione LDL</b>. Le dosi, il rene e le interazioni: <b>Tool Ipolipemizzanti</b>. Qui nessuna dose.");
+    if (s.dm && s.dmt !== "1") hp += passo(false, "·", "Nel diabete di tipo 2 lo SCORE2-Diabetes, e i bersagli di pressione e di emoglobina glicata: <b>Tool Rischio diabete</b>.");
     if (s.fh) hp += passo(false, "·", "La diagnosi clinica dell'FH, voce per voce: <b>Tool DLCN</b>.");
     if (c.stato === "ok") hp += passo(false, "↻", "Non ricalcolare lo score con i lipidi misurati dopo l'inizio della terapia" + pgs(P67) + ": la decisione resta sull'LDL-C non trattato.");
     hp += passo(false, "·", "La pressione: il <b>Tool Categoria PA</b> chiede lo stesso SCORE2 e decide con la soglia del 10% della ESC 2024.");
@@ -1118,7 +1263,7 @@ html.js.motore-ko #nomotore{display:block}
     bar("barMod", "kx", mtxt);
     if (c.stato === "ok") { var fb = fascia(c.r); bar("barRischio", CATK[fb], (c.limite === "max" ? "≤" : "") + fmtR(c.r)); }
     else bar("barRischio", "kx", "—");
-    if (e.cat !== null) bar("barCat", CATK[e.cat], (k.confine && !e.scelta ? "al confine " + CATN[k.confine[0]] + "/" + CATN[k.confine[1]] : (k.tipo === "almeno" && !e.scelta ? "almeno " : (k.alMassimo && !e.scelta ? "al massimo " : "")) + CATN[e.cat]) + (e.scelta ? " (scelta)" : ""));
+    if (e.cat !== null) bar("barCat", CATK[e.cat], (k.confine && !e.scelta ? "al confine " + CATN[k.confine[0]] + "/" + CATN[k.confine[1]] : (k.tipo === "almeno" && !e.scelta ? "almeno " : (k.alMassimo && !e.scelta ? "al massimo " : "")) + (k.basso23 && !e.scelta ? "basso · riga «moderato»" : CATN[e.cat])) + (e.scelta ? " (scelta)" : ""));
     else bar("barCat", "kx", "—");
     if (D.bar) bar("barFarm", D.bar[0], D.bar[1]); else bar("barFarm", "kx", "—");
   }
@@ -1139,7 +1284,7 @@ html.js.motore-ko #nomotore{display:block}
   window.SCORE2_MOTORE = { S2:S2, S2SCALA:S2SCALA, OP:OP, OPSCALA:OPSCALA, ETA:ETA, CARTA:CARTA, MGDL:MGDL, TAB4:TAB4, TAB5:TAB5,
                            score2:score2, score2op:score2op, calcola:calcola, fascia:fascia, fascia21:fascia21, categoria:categoria,
                            categoriaEff:categoriaEff, colonna:colonna, classe:classe, decisione:decisione, anziano:anziano,
-                           obiettivo:obiettivo, fmtR:fmtR, singoli:singoli };
+                           obiettivo:obiettivo, fmtR:fmtR, singoli:singoli, s2dLetto:s2dLetto, S:S };
   disegna();
 })();
 </script>
