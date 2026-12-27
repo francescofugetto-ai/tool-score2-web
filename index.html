@@ -341,6 +341,7 @@ html.js.motore-ko #nomotore{display:block}
   <label class="chk"><input type="checkbox" id="gen"><span class="tx">Altro disturbo genetico o raro dei lipidi o della pressione</span></label>
   <label class="chk"><input type="checkbox" id="ter"><span class="tx">Già in terapia ipolipemizzante</span></label>
   <label class="chk"><input type="checkbox" id="grav"><span class="tx">Gravidanza, gravidanza programmata o allattamento<small>2019, Box 6, p. 152</small></span></label>
+  <div class="hide" id="rigaFert"><label class="chk"><input type="checkbox" id="fert"><span class="tx">In premenopausa, senza una contraccezione adeguata<small>decide sulla statina · ESC 2021, p. 3279; 2019, pp. 155 e 169</small></span></label></div>
   <label class="chk conf"><input type="checkbox" id="conf"><span class="tx"><b>Ho valutato queste condizioni</b><small>quelle non segnate sono assenti, non sconosciute</small></span></label>
   <div class="paesi">PA ≥180/110 mmHg, colesterolo totale &gt;310 mg/dL e LDL-C ≥190 mg/dL non hanno una casella: si leggono dai valori del passo 3, e non fermano lo SCORE2: vale la categoria più alta.</div>
 </div>
@@ -415,7 +416,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><h3>Limiti per questa persona</h3><ul class="lista" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonti.</strong> Mach F, Koskinas KC, Roeters van Lennep JE, et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2025;46:4359–4378 (FU) — Tab. 3, p. 4364; Tab. 4 e Box 1, p. 4365; Fig. 1, p. 4366; Rec. Table 1, p. 4367. Mach F, Baigent C, Catapano AL, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2020;41:111–188 (2019) — p. 121; Tab. 5, p. 126; p. 127; p. 130; p. 132; Box 6, p. 152; p. 153; p. 155; p. 159; p. 168. SCORE2 working group and ESC Cardiovascular risk collaboration. SCORE2 risk prediction algorithms. <em>Eur Heart J</em> 2021;42:2439–2454, con il materiale supplementare (Supplementary methods Tables 1–4). SCORE2-OP working group and ESC Cardiovascular risk collaboration. SCORE2-OP risk prediction algorithms. <em>Eur Heart J</em> 2021;42:2455–2467, con il materiale supplementare (Supplementary Methods Tables 1–3). Visseren FLJ, Mach F, Smulders YM, et al. 2021 ESC Guidelines on cardiovascular disease prevention in clinical practice. <em>Eur Heart J</em> 2021;42:3227–3337 — Fig. 3, pp. 3246–3247; p. 3250; Tab. 5, p. 3251: solo carte, regioni e soglie per età; p. 3299: quali sono i fattori di rischio maggiori. Marx N, Federici M, Schütt K, et al. 2023 ESC Guidelines for the management of cardiovascular disease in patients with diabetes. <em>Eur Heart J</em> 2023;44:4043–4140 (ESC 2023 diabete) — Tab. 7, p. 4060; p. 4061; pp. 4075–4077; p. 4108; supplementare, p. 6: categorie e obiettivi solo nel diabete di tipo 2. 2026 ESC Guidelines sulla malattia cardiovascolare nella malattia renale cronica (ESC 2026 sul rene) — pp. 26–27: la statina con eGFR &lt;60, qualunque siano l'LDL-C e l'età; p. 27: la dialisi e il trapianto; pp. 48–49: trapianto e coronaropatia cronica; p. 56: trapianto e ictus ischemico. Blumenthal RS, Morris PB, et al. 2026 ACC/&#8203;AHA/&#8203;AACVPR/&#8203;ABC/&#8203;ACPM/&#8203;ADA/&#8203;AGS/&#8203;APhA/&#8203;ASPC/&#8203;NLA/&#8203;PCNA Guideline on the Management of Dyslipidemia. <em>J Am Coll Cardiol</em> 2026;87(19):2624–2757 (ACC/AHA 2026) — pp. 2657, 2662–2665, 2690–2691, 2697: solo a confronto, con la sua scala, dove decide diversamente; prevale il FU.<br>
+  <strong>Fonti.</strong> Mach F, Koskinas KC, Roeters van Lennep JE, et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2025;46:4359–4378 (FU) — Tab. 3, p. 4364; Tab. 4 e Box 1, p. 4365; Fig. 1, p. 4366; Rec. Table 1, p. 4367. Mach F, Baigent C, Catapano AL, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. <em>Eur Heart J</em> 2020;41:111–188 (2019) — p. 121; Tab. 5, p. 126; p. 127; p. 130; p. 132; Box 6, p. 152; p. 153; p. 155; p. 159; p. 168; p. 169. SCORE2 working group and ESC Cardiovascular risk collaboration. SCORE2 risk prediction algorithms. <em>Eur Heart J</em> 2021;42:2439–2454, con il materiale supplementare (Supplementary methods Tables 1–4). SCORE2-OP working group and ESC Cardiovascular risk collaboration. SCORE2-OP risk prediction algorithms. <em>Eur Heart J</em> 2021;42:2455–2467, con il materiale supplementare (Supplementary Methods Tables 1–3). Visseren FLJ, Mach F, Smulders YM, et al. 2021 ESC Guidelines on cardiovascular disease prevention in clinical practice. <em>Eur Heart J</em> 2021;42:3227–3337 — Fig. 3, pp. 3246–3247; p. 3250; Tab. 5, p. 3251: solo carte, regioni e soglie per età; p. 3299: quali sono i fattori di rischio maggiori; p. 3279: la statina in premenopausa. De Backer J, Haugaa KH, Hasselberg NE, et al. 2025 ESC Guidelines for the management of cardiovascular disease and pregnancy. <em>Eur Heart J</em> 2025;46:4462–4568 — pp. 4493 e 4516: la statina già in corso, in gravidanza. Marx N, Federici M, Schütt K, et al. 2023 ESC Guidelines for the management of cardiovascular disease in patients with diabetes. <em>Eur Heart J</em> 2023;44:4043–4140 (ESC 2023 diabete) — Tab. 7, p. 4060; p. 4061; pp. 4075–4077; p. 4103; p. 4108; supplementare, p. 6: categorie e obiettivi solo nel diabete di tipo 2. 2026 ESC Guidelines sulla malattia cardiovascolare nella malattia renale cronica (ESC 2026 sul rene) — pp. 26–27: la statina con eGFR &lt;60, qualunque siano l'LDL-C e l'età; p. 27: la dialisi e il trapianto; pp. 48–49: trapianto e coronaropatia cronica; p. 56: trapianto e ictus ischemico. Blumenthal RS, Morris PB, et al. 2026 ACC/&#8203;AHA/&#8203;AACVPR/&#8203;ABC/&#8203;ACPM/&#8203;ADA/&#8203;AGS/&#8203;APhA/&#8203;ASPC/&#8203;NLA/&#8203;PCNA Guideline on the Management of Dyslipidemia. <em>J Am Coll Cardiol</em> 2026;87(19):2624–2757 (ACC/AHA 2026) — pp. 2657, 2662–2665, 2690–2691, 2697: solo a confronto, con la sua scala, dove decide diversamente; prevale il FU.<br>
   Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico</strong>. Non salva niente e non invia niente: si azzera ricaricando la pagina.
 </div>
 </div>
@@ -470,7 +471,12 @@ html.js.motore-ko #nomotore{display:block}
      2019 — Tab. 5, p. 126; p. 127 (stima del rischio e imaging); p. 130
        (LDL-C = non-HDL-C - VLDL-C); p. 132 (obiettivi con classi, obiettivi
        secondari del non-HDL-C, nota d sul basale); Box 6, p. 152
-       (gravidanza); p. 153 (anziani).
+       (gravidanza); p. 153 (anziani); p. 155 (diabete fino a 30 anni;
+       premenopausa, solo col diabete), p. 169 (con o senza). ESC 2021,
+       p. 3279: premenopausa, ogni donna. ESC 2025 gravidanza, p. 4516
+       (ASCVD, IIb C) e p. 4493 (FH, nel testo): statina gia' in corso.
+       ESC 2023 diabete, p. 4108: tipo 1 sotto i 40 anni, IIa B; p. 4103:
+       diabete con malattia renale, I A.
      ESC 2023 diabete — solo il tipo 2: Tab. 7, p. 4060 (fasce dello
        SCORE2-Diabetes: <5, 5-<10, 10-<20, >=20%; danno d'organo severo:
        eGFR <45 qualunque sia l'albuminuria); p. 4060 (40-69 anni); p. 4061,
@@ -505,7 +511,7 @@ html.js.motore-ko #nomotore{display:block}
     M: { bassa:[-0.34, 1.19], moderata:[0.01, 1.25], alta:[0.08, 1.15], molto:[0.05, 0.7] },
     F: { bassa:[-0.52, 1.01], moderata:[-0.1, 1.1], alta:[0.38, 1.09], molto:[0.38, 0.69] }
   };
-  var ETA = { min:40, op:70, max:90, adulto:18, anziano:75, ann65:65 };  // FU p. 4364; carte p. 3246-3247; 2019 p. 153
+  var ETA = { min:40, op:70, max:90, adulto:18, anziano:75, ann65:65, stat30:30 };  // FU p. 4364; carte p. 3246-3247; 2019 p. 153
   var CARTA = { pas:[100, 180], nh:[3.0, 7.0] };   // classi delle carte: 100-179 mmHg, 3,0-6,9 mmol/L (ESC 2021, Fig. 3)
   var MGDL = 38.67;                                // FU p. 4364
   var CATS = [2, 10, 20];                          // FU Tab. 3, p. 4364: <2, 2-<10, 10-<20, >=20
@@ -879,10 +885,11 @@ html.js.motore-ko #nomotore{display:block}
   function S() {
     var s = { eta:num("eta"), sesso:radio("sesso"), reg:radio("reg") || "moderata",
               asc:ck("asc"), estremo:ck("estremo"), img:ck("img"), dm:ck("dm"), dmc:radio("dmc"), dmt:radio("dmt"), s2d:num("s2d"), ckd:ck("ckd"), dial:ck("dial"), trap:ck("trap"), ict:ck("ict"), ckdc:radio("ckdc"),
-              fh:ck("fh"), fhc:radio("fhc"), gen:ck("gen"), ter:ck("ter"), grav:ck("grav"), conf:ck("conf"),
+              fh:ck("fh"), fhc:radio("fhc"), gen:ck("gen"), ter:ck("ter"), grav:ck("grav"), fert:ck("fert"), conf:ck("conf"),
               fumo:radio("fumo"), pas:num("pas"), pad:num("pad"), u:radio("u") || "mg", ct:num("ct"), hdl:num("hdl"), ldl:num("ldl"),
               cac:radio("cac") || "nm", scelta:radio("scelta"), mods:[], nmod:0 }, i;
     if (!s.asc) s.estremo = false;
+    if (s.sesso !== "F" || s.grav || minore(s)) s.fert = false;      // casella nascosta: non conta
     for (i = 0; i < MODS.length; i++) if (ck(MODS[i])) s.mods.push(MODS[i]);
     s.nmod = s.mods.length + (s.cac === "aum" ? 1 : 0);
     return s;
@@ -1088,14 +1095,87 @@ html.js.motore-ko #nomotore{display:block}
     var pieno = d && d.cl && d.cl[0] === "I" && d.cl[1] === "A";
     return nota("ok", "<b>Malattia renale cronica con eGFR &lt;60</b>, né dialisi né trapianto: statina <b>raccomandata</b> " + corPill("I", "A") + ", qualunque siano l'LDL-C e l'età" + pgs(K26) + " (nell'adulto: lettura nostra)." +
       (d && !pieno ? " La tabella generale qui è più cauta" + (d.cella === "v" ? " (solo lo stile di vita)" : "") + ": vale la riga del rene." : "") +
-      (ok(s.eta) && s.eta > ETA.anziano ? " Oltre i 75 anni la riga generale è più cauta, " + corPill("IIb", "B") + pgs(P153) + ": qui vale quella del rene. Nell'anziano fragile la scelta resta individuale (lettura nostra)." : ""));
+      (ok(s.eta) && s.eta > ETA.anziano ? " Oltre i 75 anni la riga generale è più cauta, " + corPill("IIb", "B") + pgs(P153) + ": qui vale quella del rene. Nell'anziano fragile la scelta resta individuale (lettura nostra)." : "") +
+      (giovaneDm(s) && !s.ter && s.dmt !== "1" ? " " + GIO + ": qui vale quella del rene." : ""));
+  }
+  // diabete fino a 30 anni, prevenzione primaria: la riga del 2019, p. 155, come nel Tool Rischio diabete (scelta del medico, 27/12/2026)
+  function giovaneDm(s) { return !!s.dm && !s.asc && !s.img && s.cac !== "molto" && !s.fh && ok(s.eta) && !minore(s) && s.eta <= ETA.stat30 && !(ok(s.ldl) && s.ldl >= SING.ldl[s.u]); }
+  var GIO = "<b>Fino a 30 anni</b> la riga del diabete è più cauta: la statina si può considerare con un danno d'organo o un LDL-C sopra 2,5 mmol/L (97 mg/dL), se non c'è una gravidanza in programma " + corPill("IIb", "C") + pgs("2019, p. 155");
+  function decGio(s, k, e) {
+    var f = k.forse && !e.scelta, cat = f ? k.forse[1] : e.cat, x = ok(s.ldl) ? mm(s.ldl, s.u) : null, dom = x !== null && inDom(x, "ldl"), basso = dom && x <= 2.5, danno = s.dmc === "danno" || s.ckd;
+    // tipo 1: la ESC 2023, p. 4108, sotto i 40 anni con un motivo (scelta del medico, 27/12/2026)
+    var t1 = s.dmt === "1", altro = s.fumo === "si" || singoli(s).length > 0, motivo = danno || altro || s.dmc === "lungo";
+    var dis = s.sesso === "M" ? "" : ", se non c'è una gravidanza in programma", Q19 = "2019, p. 155", P1 = D23 + "p. 4108";
+    var dg = dom && cat !== null && !f ? decisione(cat, false, colonna(s.ldl, s.u)) : null, gen = dg && dg.cl ? " La tabella generale direbbe " + corPill(dg.cl[0], dg.cl[1]) + pgs(R1) + ": la riga del " + (t1 ? "tipo 1" : "diabete") + " è più specifica." : "";
+    var rene = s.ckd ? " Con una malattia renale ed eGFR ≥60 la " + (t1 ? "stessa " : "") + "ESC 2023 dà anche " + corPill("I", "A") + pgs(D23 + "p. 4103") + "." : "", CAT = " L'obiettivo qui sotto è quello della categoria: non cambia questa riga.";
+    var CH = "fino a 30 anni", tit = "Statina: si può considerare", cl = ["IIb", "C"], pag = Q19, t, bar = ["k2", (t1 ? "tipo 1 " : "diabete ") + CH + ": IIb C"], attesa = false;
+    var ESC23 = "con un altro fattore di rischio, un danno microvascolare o un rischio a 10 anni ≥10%";
+    if (t1 && motivo) {
+      tit = "Statina: va considerata"; cl = ["IIa", "B"]; pag = P1; bar[1] = "tipo 1 " + CH + ": IIa B";
+      t = "Sotto i 40 anni, " + ESC23 + dis + "." +
+        ((s.dmc === "lungo" || s.dmc === "danno") && !s.ckd && !altro ? " Se la riga scelta vale per la sola durata del diabete, lo dice il testo della stessa pagina, senza classe." : "") +
+        (altro && s.dmc && s.dmc !== "lungo" && s.dmc !== "danno" ? " Il fumo, o un valore molto alto, è un altro fattore: al passo 2 la riga del diabete da scegliere è la seconda, e cambia la categoria." : "") +
+        " La 2019 (p. 155) fino a 30 anni era più cauta, " + corPill("IIb", "C") + (cat !== null && cat >= 2 ? ", pur dando " + corPill("I", "A") + " al tipo 1 a rischio alto o molto alto." : ".") + rene + gen;
+    } else if (t1 && !s.dmc) {
+      tit = "Statina: dipende dalla riga del diabete"; cl = null; bar = ["kx", "tipo 1: scegli la riga del diabete"]; pag = P1;
+      t = "Sotto i 40 anni va considerata " + corPill("IIa", "B") + " solo " + ESC23 + dis + ". Senza nessuno di questi motivi, fino a 30 anni è ragionevole rimandarla" + pgs(Q19) + ". Scegli la riga al passo 2.";
+    } else if (t1 && basso) {
+      cl = null; attesa = true;
+      if (s.eta >= ETA.stat30) { tit = "Statina: solo con un motivo"; bar = ["k0", "tipo 1: solo con un motivo"]; pag = P1; cl = ["IIa", "B"]; t = "Sotto i 40 anni va considerata " + ESC23 + dis + ": qui nessuno è segnato. La 2019 lasciava rimandarla fino ai 30 anni" + pgs(Q19) + "."; }
+      else { tit = "Statina: è ragionevole rimandarla"; bar = ["k0", "tipo 1 " + CH + ": si può rimandare"]; t = "Senza un danno d'organo e con un LDL-C non sopra 2,5 mmol/L (97 mg/dL), se non ha sintomi. La ESC 2023, sotto i 40 anni, la dice da considerare solo " + ESC23 + " " + corPill("IIa", "B") + pgs(P1) + ". Con un LDL-C sopra 2,5 mmol/L si può considerare" + dis + " " + corPill("IIb", "C") + pgs(Q19) + "."; }
+      t += " Il danno va prima escluso: microalbuminuria, retinopatia, neuropatia. Se ha un altro fattore, per esempio l'ipertensione, al passo 2 scegli la seconda riga del diabete." + CAT;
+    } else if (!t1 && basso && !danno && s.dmc) {
+      attesa = s.eta < ETA.stat30; cl = null;
+      if (!attesa) { tit = "Statina: ora si rivaluta"; bar = ["k2", "a 30 anni si rivaluta"]; t = "Prima dei 30 anni, senza un danno d'organo e con un LDL-C non sopra 2,5 mmol/L (97 mg/dL), era ragionevole rimandarla. A 30 anni compiuti si rivede con la categoria di rischio." + gen.replace(": la riga del diabete è più specifica", ""); }
+      else { tit = "Statina: è ragionevole rimandarla ai 30 anni"; bar = ["k0", "diabete " + CH + ": si può rimandare"]; t = "Senza un danno d'organo e con un LDL-C non sopra 2,5 mmol/L (97 mg/dL), se non ha sintomi. Il danno d'organo va prima escluso: microalbuminuria, retinopatia, neuropatia. Se c'è, o se l'LDL-C sale, la statina si può considerare" + dis + " " + corPill("IIb", "C") + "." + CAT; }
+    } else {
+      t = "Con un danno d'organo o un LDL-C sopra 2,5 mmol/L (97 mg/dL)" + dis + ". Senza né l'uno né l'altro, e senza sintomi, è ragionevole rimandarla ai 30 anni (testo, p. 155)." +
+        (t1 ? " La ESC 2023, sotto i 40 anni, la dice da considerare solo " + ESC23 + " " + corPill("IIa", "B") + pgs(P1) + "." : "") +
+        (!t1 && basso && s.dmc === "danno" && !s.ckd ? " Se la riga scelta vale per i tre fattori di rischio e non per un danno d'organo, con questo LDL-C è ragionevole rimandarla." : "") +
+        (!s.dmt ? " Se è un tipo 1, scegli il tipo al passo 2: la riga cambia." : "") + rene + gen;
+    }
+    var h = '<div class="ed prev"><div class="edt">Diabete ' + (t1 ? "di tipo 1 " : "") + CH + ' · vale questa riga, non la tabella generale</div><div class="esito"><span class="big">' + tit + "</span>" + (cl ? corPill(cl[0], cl[1]) : chip("kx", t1 && !s.dmc ? "—" : "nel testo, senza classe")) + '</div><div class="tx">' + pgs(pag).trim() + ". " + t + "</div></div>";
+    if (!s.conf) h += nota("", "Conferma di aver valutato le condizioni del passo 2: con ASCVD la riga cambia.");
+    if (x === null && !(t1 && (motivo || !s.dmc))) h += nota("", "Manca l'LDL-C non trattato (passo 3): senza un danno d'organo decide lui.");
+    if (cat === null) h += '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + (k.tipo === "attesa" ? "per l'obiettivo serve la categoria: " + k.perche : "nessuna categoria (passo 5), quindi nessun obiettivo") + "</span></div>";
+    return { h:h + codaObiettivo(s, k, e, false, attesa), bar:bar, d:null, attesa:attesa };
+  }
+  function codaObiettivo(s, k, e, sec, attesa) {
+    var f = k.forse && !e.scelta, cat = f ? k.forse[1] : e.cat, so = s, x, h = "";
+    if (ok(s.ldl) && !inDom(mm(s.ldl, s.u), "ldl")) {
+      h += nota("", "LDL-C fuori dall'intervallo che lo strumento accetta (0,3–20 mmol/L): il conto dal basale non si fa.");
+      so = {}; for (x in s) so[x] = s[x];
+      so.ldl = null;
+    }
+    if (attesa) { if (so === s) { so = {}; for (x in s) so[x] = s[x]; } so.attesa = true; }
+    if (cat !== null) h += (f ? notaForse(s, k, false) : "") + bloccoObiettivo(cat, sec, so, false, !!(f && s.dm));
+    return h;
+  }
+  // premenopausa senza una contraccezione adeguata: niente statina, in ogni donna (ESC 2021, p. 3279; scelta del medico, 27/12/2026)
+  function nonIniziare(s) { return krtDi(s) === "dial" && !s.asc && !s.ter && !s.img && s.cac !== "molto"; }      // III A, 2019 p. 159
+  // statina gia' in corso con ASCVD o FH: ESC 2025 gravidanza (scelta del medico, 27/12/2026)
+  function eccGrav(s) { return s.ter && (s.asc || s.fh) && !minore(s); }
+  function notaEcc(s) {
+    if (!eccGrav(s)) return "";
+    var sola = ". È più recente del divieto: decide il medico, con lei. Vale per la sola statina: in gravidanza l'ezetimibe non è raccomandato" + (s.grav ? ", e in allattamento la statina resta controindicata" : "") + pgs("p. 4493") + ".";
+    return nota("info", s.asc ? "<b>Se la prende già e ha un'ASCVD</b>: proseguirla in gravidanza si può considerare " + corPill("IIb", "C") + pgs("ESC 2025 gravidanza, p. 4516") + (s.fh ? "; con la FH lo stesso, nel testo, senza classe" + pgs("p. 4493") : "") + sola :
+      "<b>Se la prende già e ha una FH</b>: proseguirla in gravidanza si può considerare, nel testo, senza classe" + pgs("ESC 2025 gravidanza, p. 4493") + "; con un'ASCVD è " + corPill("IIb", "C") + pgs("p. 4516") + sola);
+  }
+  var BAR_ECC = ["k2", "se già in statina: decide il medico"];
+  function noStat(s) {
+    return nota("stop", "<b>Nessuna statina adesso</b>: in premenopausa, con una gravidanza in programma o senza una contraccezione adeguata, non è raccomandata " + corPill("III", "C") + pgs("ESC 2021, p. 3279; 2019, p. 169") + ". A p. 155 la 2019 scrive la riga solo per la donna con diabete: vale la più prudente." + (eccGrav(s) ? "" : (s.asc || s.fh) && !s.ter ? " Se la prende già, spunta «Già in terapia ipolipemizzante» al passo 2: con un'ASCVD o una FH c'è una riga in più." : " Vale anche se la prende già.") +
+      (nonIniziare(s) ? " Anche dopo, in dialisi senza ASCVD, la statina non si inizia " + corPill("III", "A") + pgs("2019, p. 159") + ", salvo un trapianto di rene in programma." : "")) + notaEcc(s);
+  }
+  function bloccoDec(s, c, k, e) {
+    var r = decBase(s, c, k, e), H3 = "<h3>La decisione — FU 2025</h3>";
+    if (!s.fert) return r;
+    return { h:H3 + noStat(s) + '<h3 class="sep">' + (nonIniziare(s) ? "La riga della dialisi" : "Con una contraccezione adeguata") + "</h3>" + r.h.replace(H3, ""), bar:eccGrav(s) ? BAR_ECC : ["k4", "niente statina ora: III C"], d:r.d, attesa:r.attesa };
   }
   // dialisi o trapianto di rene: la I A del rene e la tabella generale non valgono, vale una riga sola (scelta del medico, 27/12/2026)
   function krtDi(s) { return !s.ckd || (ok(s.eta) && s.eta < 18) ? null : (s.dial ? "dial" : (s.trap ? "trap" : null)); }
   // sotto i 18 anni lo strumento non vale: niente categoria, decisione ne' obiettivo dell'adulto (scelta del medico, 27/12/2026)
   function minore(s) { return ok(s.eta) && s.eta < ETA.adulto; }
   function decKrt(s, kd, k, e) {
-    var f = k.forse && !e.scelta, cat = f ? k.forse[1] : e.cat, so = s, x, fuoriLdl = ok(s.ldl) && !inDom(mm(s.ldl, s.u), "ldl");
     var sec = s.asc, R26 = "ESC 2026, cuore e rene, p. 27", R19 = "2019, p. 159", tit, cl, pag, t = "", bar, DOSE = " La molecola e la dose nel Tool Ipolipemizzanti.";
     var progr = "Con un <b>trapianto di rene in programma</b> iniziarla si può considerare " + corPill("IIb", "C") + pgs(R26) + ".";
     if (kd === "trap" && sec && s.ict) {
@@ -1104,12 +1184,13 @@ html.js.motore-ko #nomotore{display:block}
       t = "La riga vale per chi ha una malattia renale cronica, non è in dialisi e ha avuto un ictus ischemico: non esclude il trapianto (lettura nostra). Senza ictus la riga del trapianto è " + corPill("IIa", "B1") + pgs(R26) + ". Con la ciclosporina la statina ha un tetto basso." + DOSE;
     } else if (kd === "trap") {
       tit = "Terapia a base di statina: va considerata"; cl = ["IIa", "B1"]; pag = R26; bar = "trapianto di rene: IIa B1";
-      if (sec) t += "Con una coronaropatia cronica la tabella di p. 49 dà " + corPill("I", "A") + " a chi non è in dialisi, ma il testo di p. 48 esclude chi ha un trapianto: vale la IIa B1 (lettura nostra). Se c'è stato un ictus ischemico, segnalo al passo 2: la riga cambia. ";
-      else if (ok(s.eta) && s.eta > ETA.anziano && !s.ter && cat !== null && cat >= 2) t += "<b>Oltre i 75 anni</b>, in prevenzione primaria, la 2019 è più cauta, " + corPill("IIb", "B") + pgs(P153) + "; la riga del trapianto non dà un'età: decide il medico. ";
+      if (sec) t += "Con una coronaropatia cronica la tabella di p. 49 dà " + corPill("I", "A") + " a chi non è in dialisi, ma il testo di p. 48 esclude chi ha un trapianto: vale la IIa B1 (lettura nostra). Se c'è stato un ictus ischemico, spunta la casella al passo 2: la riga cambia. ";
+      else if (ok(s.eta) && s.eta > ETA.anziano && !s.ter) t += "<b>Oltre i 75 anni</b>, in prevenzione primaria, la 2019 è più cauta, " + corPill("IIb", "B") + pgs(P153) + "; la riga del trapianto non dà un'età: decide il medico. ";
+      else if (giovaneDm(s) && !s.ter && s.dmt !== "1") t += GIO + "; la riga del trapianto non dà un'età: decide il medico. ";
       t += "Con la ciclosporina la statina ha un tetto basso." + DOSE;
     } else if (s.ter) {
       tit = "Statina già in corso: si può considerare di proseguirla"; cl = ["IIb", "C"]; pag = R26; bar = "dialisi, proseguire: IIb C";
-      t = "Se in corso c'è solo l'ezetimibe: va considerato di proseguirlo, soprattutto con ASCVD, " + corPill("IIa", "C") + pgs(R19) + " (lettura nostra: la ESC 2026 parla solo di statina)." + DOSE;
+      t = "Se in corso c'è solo l'ezetimibe: va considerato di proseguirlo, soprattutto con ASCVD, " + corPill("IIa", "C") + pgs(R19) + " (lettura nostra: la ESC 2026 parla di terapia a base di statina)." + DOSE;
     } else if (sec) {
       tit = "Statina: si può considerare di iniziarla"; cl = ["IIb", "C"]; pag = R26; bar = "dialisi con ASCVD: IIb C"; t = "In dialisi con ASCVD." + DOSE;
     } else if (s.img || s.cac === "molto") {
@@ -1121,12 +1202,7 @@ html.js.motore-ko #nomotore{display:block}
     }
     var h = '<div class="ed prev"><div class="edt">' + (kd === "trap" ? "Trapianto di rene" : "Dialisi") + ' · vale questa riga, non la tabella generale</div><div class="esito"><span class="big">' + tit + "</span>" + (cl ? corPill(cl[0], cl[1]) : chip("kx", "nessuna classe")) + '</div><div class="tx">' + (pag ? pgs(pag).trim() + ". " : "") + t + "</div></div>";
     if (kd === "dial" && !sec && !s.ter && !s.conf) h += nota("", "Conferma di aver valutato le condizioni del passo 2: con ASCVD la riga cambia.");
-    if (fuoriLdl) {
-      h += nota("", "LDL-C fuori dall'intervallo che lo strumento accetta (0,3–20 mmol/L): il conto dal basale non si fa.");
-      so = {}; for (x in s) so[x] = s[x];
-      so.ldl = null;
-    }
-    if (cat !== null) h += (f ? notaForse(s, k, false) : "") + bloccoObiettivo(cat, sec, so, false, !!(f && s.dm));
+    h += codaObiettivo(s, k, e, sec);
     return { h:h, bar:[cl && (cl[0] === "III" || cl[0] === "I") ? "k4" : "k2", bar], d:null };
   }
   function decRiga(cat, sec, col, s, conf) {
@@ -1162,19 +1238,20 @@ html.js.motore-ko #nomotore{display:block}
     if (s.dm && s.dmt === "2") h += passo(false, "·", riga || cat === 0 ? "La ESC 2023 sul diabete a rischio basso non dà un obiettivo, perché mancano le prove" + pgs(D23 + "p. 4075") + "." :
       "Nel diabete di tipo 2 la ESC 2023, a rischio " + CATN[cat] + ": LDL-C " + obT(cat, u) + (cat >= 2 ? " e almeno il 50% in meno " : " ") + (cat === 3 ? corPill("I", "B") + pgs(D23 + "p. 4077") : corPill("I", "A") + pgs(D23 + "p. 4076")) +
       (cat === 3 && !sec ? ". Anche la 2019 ha una riga sua per il tipo 2 a rischio molto alto: stesso obiettivo, " + corPill("I", "A") + pgs("2019, p. 155") : "") + ".");
-    if (o.cinquanta && ok(s.ldl)) h += passo(false, "=", "Dal basale di " + fv(s.ldl, u) + " " + un(u) + " la metà è " + fv(o.meta, u) + ": le due condizioni insieme chiedono LDL-C <b>" + (o.meta < o.v ? "≤" + fv(o.meta, u) : "&lt;" + fob(o.v, u)) + " " + un(u) + "</b> (il più basso dei due)." + (krtDi(s) ? "" : " La combinazione che in media ci arriva la dice il Tool Combinazione LDL."));
+    if (o.cinquanta && ok(s.ldl)) h += passo(false, "=", "Dal basale di " + fv(s.ldl, u) + " " + un(u) + " la metà è " + fv(o.meta, u) + ": le due condizioni insieme chiedono LDL-C <b>" + (o.meta < o.v ? "≤" + fv(o.meta, u) : "&lt;" + fob(o.v, u)) + " " + un(u) + "</b> (il più basso dei due)." + (krtDi(s) || s.attesa ? "" : " La combinazione che in media ci arriva la dice il Tool Combinazione LDL."));
     if (o.estremo) h += passo(false, "!", "Eventi ricorrenti in statina alla dose massima tollerata, o malattia polivascolare: «rischio estremo», obiettivo <b>&lt;" + fob(o.estremo, u) + " " + un(u) + "</b> (&lt;" + fob(OB.estremo[ou(u)], ou(u)) + " " + un(ou(u)) + ") " + corPill("IIb", null) + pgs(F1) + "; la riga del 2019 è per il secondo evento entro 2 anni " + corPill("IIb", "B") + pgs(P132) + ".");
     if (o.nh !== null) h += passo(false, "·", "Obiettivo secondario: non-HDL-C &lt;" + fob(o.nh, u) + " " + un(u) + " (&lt;" + fob(NHOB[ou(u)][cat], ou(u)) + " " + un(ou(u)) + ")" + pgs(P132) + ".");
     h += '<div class="muted" style="font-size:12px;margin-top:4px">Gli obiettivi per categoria non cambiano dal 2019' + pgs(P66) + ". Il «basale» è l'LDL-C senza farmaci; in chi è in terapia si stima dal farmaco in corso" + pgs(P132 + ", nota d") + ".</div>";
     return h;
   }
-  function bloccoDec(s, c, k, e) {
+  function decBase(s, c, k, e) {
     var sec = s.asc, col = colonna(s.ldl, s.u), h = "<h3>La decisione — FU 2025</h3>", r, r2, ldlM = mm(s.ldl, s.u);
-    if (s.grav) return { h:h + nota("stop", "<b>Gravidanza, gravidanza programmata o allattamento</b>: niente ipolipemizzanti quando la gravidanza si pianifica, in gravidanza e in allattamento; nell'FH grave si possono considerare i sequestranti degli acidi biliari, che non si assorbono, e/o l'aferesi delle LDL" + pgs(P152) + " — ma la colestiramina, il solo sequestrante in commercio in Italia, nella sua scheda tecnica è controindicata in gravidanza e in allattamento: vale la più prudente, la scheda (Tool Ipolipemizzanti). La Tab. 4 qui non si applica."), bar:["k4", "no in gravidanza"] };
+    if (s.grav) return { h:h + nota("stop", "<b>Gravidanza, gravidanza programmata o allattamento</b>: niente ipolipemizzanti quando la gravidanza si pianifica, in gravidanza e in allattamento; nell'FH grave si possono considerare i sequestranti degli acidi biliari, che non si assorbono, e/o l'aferesi delle LDL" + pgs(P152) + " — ma la colestiramina, il solo sequestrante in commercio in Italia, nella sua scheda tecnica è controindicata in gravidanza e in allattamento: vale la più prudente, la scheda (Tool Ipolipemizzanti). La Tab. 4 qui non si applica.") + notaEcc(s), bar:eccGrav(s) ? BAR_ECC : ["k4", "no in gravidanza"] };
     if (c.stato === "contra") return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">valori in contraddizione (passo 4)</span></div>', bar:null };
     if (minore(s)) return { h:h + nota("info", "<b>Sotto i 18 anni</b> questo strumento non vale: qui non ci sono né la categoria, né la decisione, né l'obiettivo. Il riferimento del progetto è Distillati-cardio-pediatria; per la diagnosi di FH nel bambino il Tool DLCN."), bar:null, d:null };
     var kd = krtDi(s);
     if (kd) { r = decKrt(s, kd, k, e); return { h:h + r.h, bar:r.bar, d:null }; }
+    if ((s.conf || e.cat !== null) && giovaneDm(s) && !s.ter && !rene60(s, sec)) { r = decGio(s, k, e); return { h:h + r.h, bar:r.bar, d:null, attesa:r.attesa }; }
     if (e.cat === null) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + (k.tipo === "attesa" ? "serve la categoria: " + k.perche : "nessuna categoria (passo 5)") + "</span></div>" + (s.conf && rene60(s, sec) ? notaRene(s, null) : ""), bar:s.conf && rene60(s, sec) ? ["k4", "riga del rene: I A"] : null };
     if (!ok(s.ldl)) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">serve l\'LDL-C non trattato (passo 3): la Tab. 4 incrocia categoria e LDL-C' + pgs(T4) + "</span></div>" + (rene60(s, sec) ? notaRene(s, null) : "") + (s.dm && k.forse && !e.scelta ? notaForse(s, k, false) + bloccoObiettivo(k.forse[1], sec, s, false, true) : bloccoObiettivo(e.cat, sec, s, k.basso23 && !e.scelta)), bar:rene60(s, sec) ? ["k4", "riga del rene: I A"] : null };
     if (!inDom(ldlM, "ldl")) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">LDL-C fuori dall\'intervallo che lo strumento accetta (0,3–20 mmol/L)</span></div>', bar:null };
@@ -1280,6 +1357,7 @@ html.js.motore-ko #nomotore{display:block}
     el("subDm").className = "sub" + (s.dm ? "" : " hide");
     el("rigaS2d").className = s.dm && s.dmt === "2" ? "" : "hide";
     el("subCkd").className = "sub" + (s.ckd ? "" : " hide");
+    el("rigaFert").className = s.sesso === "F" && !s.grav && !minore(s) ? "" : "hide";
     el("subIct").className = "sub" + (s.ckd && s.trap && !s.dial && s.asc ? "" : " hide");
     el("subFh").className = "sub" + (s.fh ? "" : " hide");
     el("paesi").innerHTML = "Regione " + REGN[s.reg] + ": " + PAESI[s.reg] + pgs(E50);
@@ -1306,8 +1384,10 @@ html.js.motore-ko #nomotore{display:block}
     var D = bloccoDec(s, c, k, e);
     el("outDec").innerHTML = D.h;
     var hp = "";
+    if (s.fert) hp += passo(true, "→", nonIniziare(s) ? "La statina non si dà adesso. In dialisi senza ASCVD non si inizia nemmeno dopo, salvo un trapianto di rene in programma." : "Prima una contraccezione adeguata; poi vale la decisione scritta sotto «Con una contraccezione adeguata».");
     if (krtDi(s) || minore(s)) hp += passo(false, "→", (minore(s) ? "" : "Le dosi, il rene e le interazioni: <b>Tool Ipolipemizzanti</b>. Qui nessuna dose. ") + "Il Tool Combinazione LDL qui non serve: non considera " + (minore(s) ? "i minori" : "la dialisi né il trapianto di rene") + ".");
-    else hp += passo(!!D.d, "→", "La combinazione che in media basta per l'obiettivo: <b>Tool Combinazione LDL</b>. Le dosi, il rene e le interazioni: <b>Tool Ipolipemizzanti</b>. Qui nessuna dose.");
+    else if (D.attesa) hp += passo(false, "→", "Adesso nessun farmaco da scegliere. Quando la statina si inizia: la combinazione nel <b>Tool Combinazione LDL</b>; le dosi, il rene e le interazioni nel <b>Tool Ipolipemizzanti</b>.");
+    else hp += passo(!!D.d && !s.fert, "→", "La combinazione che in media basta per l'obiettivo: <b>Tool Combinazione LDL</b>. Le dosi, il rene e le interazioni: <b>Tool Ipolipemizzanti</b>. Qui nessuna dose.");
     if (s.dm && s.dmt !== "1" && !minore(s)) hp += passo(false, "·", "Nel diabete di tipo 2 lo SCORE2-Diabetes, e i bersagli di pressione e di emoglobina glicata: <b>Tool Rischio diabete</b>.");
     if (s.fh) hp += passo(false, "·", "La diagnosi clinica dell'FH, voce per voce: <b>Tool DLCN</b>.");
     if (c.stato === "ok") hp += passo(false, "↻", "Non ricalcolare lo score con i lipidi misurati dopo l'inizio della terapia" + pgs(P67) + ": la decisione resta sull'LDL-C non trattato.");
