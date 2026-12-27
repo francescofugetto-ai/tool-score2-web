@@ -1147,6 +1147,11 @@ html.js.motore-ko #nomotore{display:block}
     if (t1) return nota("info", "Sotto i 40 anni, nel tipo 1, la ESC 2023 " + (c === "I" && !rene ? "è più cauta" : "ha una riga sua") + ": la statina va considerata " + corPill("IIa", "B") + " con un altro fattore di rischio, un danno microvascolare o un rischio a 10 anni ≥10%" + pgs(D23 + "p. 4108") + "." + rene);
     return nota("info", "Fino a 40 anni, nel diabete, la ESC 2021 " + (c === "I" || c === "IIa" ? "era più cauta" : "ha una riga sua") + ": la statina si può considerare " + corPill("IIb", "C") + " con un danno d'organo o un LDL-C sopra 2,6 mmol/L (100 mg/dL)" + (s.sesso === "M" ? "" : ", se non c'è una gravidanza in programma") + pgs("ESC 2021, p. 3281") + "." + rene);
   }
+  // diabete e malattia renale, a ogni eta': la I A della ESC 2023 accanto, se la decisione mostrata non e' gia' I A (scelta del medico, 27/12/2026, voce 99)
+  function notaDmRene(s, d, vecchio) {   // vecchio: la barra mostra la riga dell'eta', IIb B, e la I A della cella non e' la decisione
+    if (!s.dm || !s.ckd || s.ckdc !== "g90" || s.asc || minore(s) || krtDi(s) || (!vecchio && d && d.cl && d.cl[0] === "I" && d.cl[1] === "A")) return "";
+    return nota("info", "Nel diabete con una malattia renale la ESC 2023 raccomanda la statina, da sola o con ezetimibe, " + corPill("I", "A") + pgs(D23 + "p. 4103") + (d ? ". Qui resta prima la " + (vecchio ? "riga dell'età" : "tabella generale") + ", scelta nostra." : (ok(s.eta) && s.eta > ETA.anziano ? ". Oltre i 75 anni qui resta prima la riga dell'età, " + corPill("IIb", "B") + pgs(P153) + ", scelta nostra." : ".")));
+  }
   function codaObiettivo(s, k, e, sec, attesa) {
     var f = k.forse && !e.scelta, cat = f ? k.forse[1] : e.cat, so = s, x, h = "";
     if (ok(s.ldl) && !inDom(mm(s.ldl, s.u), "ldl")) {
@@ -1262,8 +1267,8 @@ html.js.motore-ko #nomotore{display:block}
     var kd = krtDi(s);
     if (kd) { r = decKrt(s, kd, k, e); return { h:h + r.h, bar:r.bar, d:null }; }
     if ((s.conf || e.cat !== null) && giovaneDm(s) && !s.ter && !rene60(s, sec)) { r = decGio(s, k, e); return { h:h + r.h, bar:r.bar, d:null, attesa:r.attesa }; }
-    if (e.cat === null) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + (k.tipo === "attesa" ? "serve la categoria: " + k.perche : "nessuna categoria (passo 5)") + "</span></div>" + (s.conf && rene60(s, sec) ? notaRene(s, null) : ""), bar:s.conf && rene60(s, sec) ? ["k4", "riga del rene: I A"] : null };
-    if (!ok(s.ldl)) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">serve l\'LDL-C non trattato (passo 3): la Tab. 4 incrocia categoria e LDL-C' + pgs(T4) + "</span></div>" + (rene60(s, sec) ? notaRene(s, null) : "") + (s.dm && k.forse && !e.scelta ? notaForse(s, k, false) + bloccoObiettivo(k.forse[1], sec, s, false, true) : bloccoObiettivo(e.cat, sec, s, k.basso23 && !e.scelta)), bar:rene60(s, sec) ? ["k4", "riga del rene: I A"] : null };
+    if (e.cat === null) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">' + (k.tipo === "attesa" ? "serve la categoria: " + k.perche : "nessuna categoria (passo 5)") + "</span></div>" + (s.conf ? (rene60(s, sec) ? notaRene(s, null) : notaDmRene(s, null)) : ""), bar:s.conf && rene60(s, sec) ? ["k4", "riga del rene: I A"] : null };
+    if (!ok(s.ldl)) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">serve l\'LDL-C non trattato (passo 3): la Tab. 4 incrocia categoria e LDL-C' + pgs(T4) + "</span></div>" + (rene60(s, sec) ? notaRene(s, null) : notaDmRene(s, null)) + (s.dm && k.forse && !e.scelta ? notaForse(s, k, false) + bloccoObiettivo(k.forse[1], sec, s, false, true) : bloccoObiettivo(e.cat, sec, s, k.basso23 && !e.scelta)), bar:rene60(s, sec) ? ["k4", "riga del rene: I A"] : null };
     if (!inDom(ldlM, "ldl")) return { h:h + '<div class="esito">' + chip("kx", "—") + '<span class="muted">LDL-C fuori dall\'intervallo che lo strumento accetta (0,3–20 mmol/L)</span></div>', bar:null };
     if (s.ter) h += nota("info", "Già in terapia: la colonna è quella dell'LDL-C <b>non trattato</b>" + pgs(T4) + ". Se non lo conosci, il basale si stima dal farmaco in corso" + pgs(P132 + ", nota d") + ": lo fa il Tool Combinazione LDL.");
     if (!e.scelta && k.confine) {
@@ -1281,7 +1286,7 @@ html.js.motore-ko #nomotore{display:block}
       else h += nota("", "<b>Alto o molto alto</b>: con livelli molto alti di un singolo fattore per la 2019 il rischio in genere è alto o molto alto" + pgs("2019, p. 121") + "; per il FU uno SCORE2 o SCORE2-OP ≥20% darebbe il molto alto" + pgs(T3) +
         ", e qui lo score non si può calcolare. Le due righe, una sotto l'altra; l'obiettivo è quello del molto alto finché lo SCORE2 non lo esclude.");
       h += '<div class="ed"><div class="edt">Se alto' + (s.dm || esclusoScore(s) ? "" : " (SCORE2 &lt;20%)") + '</div>' + r.h + "</div>" + '<div class="ed prev"><div class="edt">Se molto alto' + (s.dm || esclusoScore(s) ? "" : " (SCORE2 ≥20%)") + '</div>' + r2.h + "</div>";
-      h += notaGio40(s, r2.d) + bloccoObiettivo(k.forse[1], sec, s, false, s.dm);
+      h += (notaGio40(s, r2.d) || notaDmRene(s, r.d, r2.an && r2.an.oltre75 && r2.d.cella !== "v")) + bloccoObiettivo(k.forse[1], sec, s, false, s.dm);
       var uguale = r.d.cella === r2.d.cella && String(r.d.cl) === String(r2.d.cl);
       var bf = uguale ? CELLAB[r2.d.cella] + (r2.d.cl ? " · " + r2.d.cl[0] + " " + r2.d.cl[1] : "") : "alto o molto alto: due righe";
       if (r2.an && r2.an.oltre75 && r2.d.cella !== "v") bf = "oltre 75 anni: IIb B";
@@ -1291,7 +1296,7 @@ html.js.motore-ko #nomotore{display:block}
     r = decRiga(e.cat, sec, col, s);
     h += '<div class="ed prev"><div class="edt">FU 2025 · Tab. 4 e Rec. Table 1</div>' + r.h + "</div>";
     if (k.tipo === "almeno" && !e.scelta) h += nota("", "Categoria «almeno " + CATN[e.cat] + "»: se un'altra condizione la porta più in alto, la decisione cambia." + (k.mancaDm ? (k.mancaDm === "tipo" ? " Qui manca il tipo di diabete (passo 5)." : (k.q.stato === "vuoto" || k.q.stato === "fuori" ? " Qui manca lo SCORE2-Diabetes (passo 5)." : " Qui lo SCORE2-Diabetes non si può usare (passo 5).")) : ""));
-    h += notaGio40(s, r.d) + bloccoObiettivo(e.cat, sec, s, k.basso23 && !e.scelta);
+    h += (notaGio40(s, r.d) || notaDmRene(s, r.d, r.an && r.an.oltre75 && r.d.cella !== "v")) + bloccoObiettivo(e.cat, sec, s, k.basso23 && !e.scelta);
     var b = CELLAB[r.d.cella] + (r.d.cl ? " · " + r.d.cl[0] + " " + r.d.cl[1] : "");
     if (r.an && r.an.oltre75 && r.d.cella !== "v") b = r.an.ammesso ? "oltre 75 anni: IIb B" : "oltre 75 anni: decide il medico";
     if (rene60(s, sec)) return { h:h, bar:["k4", "riga del rene: I A"], d:r.d };
